@@ -87,8 +87,11 @@ main{min-width:0}
 .fromto{margin-top:22px;font-size:15px;opacity:.85}
 
 /* ---------- componentes ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:999px;background:var(--accent);color:#000;border:2px solid var(--accent);font-family:var(--mono);font-weight:700;font-size:14.5px;text-transform:uppercase;letter-spacing:.04em;text-decoration:none}
-.textlink{font-family:var(--mono);font-size:14.5px;font-weight:700;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:999px;background:var(--accent);color:#000;border:2px solid var(--accent);font-family:var(--mono);font-weight:700;font-size:14.5px;text-transform:uppercase;letter-spacing:.04em;text-decoration:none;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(234,110,36,.35)}
+.btn:active{transform:translateY(0) scale(.97)}
+.textlink{font-family:var(--mono);font-size:14.5px;font-weight:700;text-transform:uppercase;cursor:pointer;transition:color .2s ease}
+.textlink:hover{color:var(--accent)}
 
 .big{font-family:var(--mono);font-weight:700;font-size:clamp(40px,6vw,64px);line-height:1;letter-spacing:-.02em;margin-top:18px}
 .big + .cap{font-size:16px;margin-top:8px}
@@ -155,14 +158,18 @@ td.key{font-weight:700}
 
 /* segmentado */
 .seg{display:flex;flex-wrap:wrap;gap:8px}
-.seg button{min-height:44px;font-family:var(--mono);font-size:14px;font-weight:700;text-transform:uppercase;padding:9px 16px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.seg button{min-height:44px;font-family:var(--mono);font-size:14px;font-weight:700;text-transform:uppercase;padding:9px 16px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:transform .15s ease,background .15s ease,color .15s ease,border-color .15s ease}
+.seg button:hover{transform:scale(1.05);border-color:var(--accent)}
+.seg button:active{transform:scale(.95)}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--page)}
 
 /* configurador */
 .field{margin-bottom:20px;display:block}
 .field > span{display:block;font-family:var(--mono);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
 .qty{display:flex;align-items:center;gap:10px}
-.qty button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--ink);font:700 20px var(--mono);cursor:pointer}
+.qty button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--ink);font:700 20px var(--mono);cursor:pointer;transition:transform .15s ease,background .15s ease,border-color .15s ease}
+.qty button:hover{transform:scale(1.1);border-color:var(--accent);background:var(--hl)}
+.qty button:active{transform:scale(.9)}
 .qty input{width:110px;height:44px;text-align:center;font:700 20px var(--mono);border:2px solid var(--line);border-radius:10px;background:var(--label);color:var(--ink)}
 .assume .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 20px;padding-top:4px}
 .assume input{width:100%;height:44px;padding:0 12px;font:700 17px var(--mono);border:1.5px solid var(--ink-soft);border-radius:10px;background:var(--label);color:var(--ink)}
@@ -243,7 +250,6 @@ footer .meta{flex-direction:column;gap:2px}
   <ol>
     <li><a href="#negocio">Su margen</a></li>
     <li><a href="#estandar">Calidad</a></li>
-    <li><a href="#piloto">Piloto</a></li>
     <li><a href="#tarifas">Precios</a></li>
     <li><a href="#condiciones">Condiciones</a></li>
     <li><a href="#pedido">Su pedido</a></li>
@@ -316,7 +322,7 @@ footer .meta{flex-direction:column;gap:2px}
   <div class="split">
     <div>
       <ul class="cards c2">
-        <li class="card"><span class="kicker">Máquina</span><h3>Siempre la misma</h3><p>Diedrich de 12 kg con la misma curva.</p></li>
+        <li class="card"><span class="kicker">Máquina</span><h3>Siempre la misma</h3><p>Aillio Bullet o Diedrich 12 kg, con la misma curva.</p></li>
         <li class="card"><span class="kicker">Reposo</span><h3>48 a 72 horas</h3><p>Nada se muele ni se sella en caliente.</p></li>
         <li class="card"><span class="kicker">Molienda</span><h3>5 opciones</h3><p>Grano, espresso, filtro, greca y prensa.</p></li>
         <li class="card"><span class="kicker">Cosecha</span><h3>Sin sorpresas</h3><p>Muestra para su aprobación antes de cambiar.</p></li>
@@ -343,7 +349,7 @@ footer .meta{flex-direction:column;gap:2px}
         <dt>Variedad</dt><dd>Caturra / Castillo</dd>
         <dt>Proceso</dt><dd>Lavado</dd>
         <dt>Fecha de tueste</dt><dd>dd/mm/2026</dd>
-        <dt>Máquina</dt><dd>Diedrich 12 kg</dd>
+        <dt>Máquina</dt><dd>Aillio Bullet / Diedrich 12 kg</dd>
         <dt>Agtron</dt><dd>Objetivo ± 2</dd>
         <dt>Catación</dt><dd>Perfil de taza ideal</dd>
         <dt>Defectos primarios</dt><dd>0</dd>
@@ -354,21 +360,6 @@ footer .meta{flex-direction:column;gap:2px}
   </div>
 </section>
 
-<!-- PILOTO -->
-<section class="sec" id="piloto" aria-labelledby="t-piloto">
-  <h2 class="sec-title" id="t-piloto">Primero probamos, después decide</h2>
-  <ol class="cards c4" style="margin-top:22px">
-    <li class="card"><span class="kicker">Semana 0</span><h3>Cata en Casa Forja</h3><p>Tres perfiles. Ustedes eligen.</p></li>
-    <li class="card"><span class="kicker">Semana 1</span><h3>Lote piloto</h3><p>De <span class="n">6</span> a <span class="n">11 kg</span>, un solo perfil.</p></li>
-    <li class="card"><span class="kicker">Semanas 2–6</span><h3>Medición</h3><p>Ventas y comentarios de sus clientes.</p></li>
-    <li class="card"><span class="kicker">Cierre</span><h3>Decisión</h3><p>Metas cumplidas: precio Base fijo. Si no, ajustamos el perfil sin costo.</p></li>
-  </ol>
-  <p class="swipehint" aria-hidden="true">Deslice para ver más</p>
-  <div class="metrics">
-    <div><b><span class="pending">≥ 70%</span></b><span>del lote vendido en 30 días</span></div>
-    <div><b><span class="pending">≥ 20%</span></b><span>de clientes que recompran</span></div>
-  </div>
-</section>
 
 <!-- TARIFAS -->
 <section class="sec" id="tarifas" aria-labelledby="t-tarifas">
