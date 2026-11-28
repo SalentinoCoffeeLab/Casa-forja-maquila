@@ -394,22 +394,15 @@ footer .meta{flex-direction:column;gap:2px}
     <div><dt>Pedido mínimo</dt><dd><span class="n">6 kg</span>. Si es menor, recargo de <span class="n">$250.000</span>.</dd></div>
     <div><dt>Entrega</dt><dd><span class="n">5 a 7</span> días hábiles desde que recibimos sus empaques.</dd></div>
     <div><dt>Pago</dt><dd><span class="n">50%</span> al confirmar y <span class="n">50%</span> antes del despacho.</dd></div>
-    <div><dt>Despacho</dt><dd>Recogida en nuestro lab: <span class="n">gratis</span> · Envío al Área Metropolitana: <span class="n">$20.000</span> · Envío a El Retiro: <span class="n">$50.000</span>.</dd></div>
+    <div><dt>Despacho</dt><dd>Recoger en la oficina de Salentino: <span class="n">gratis</span>. Envío al Área Metropolitana: <span class="n">$20.000</span>. Envío a El Retiro: <span class="n">$50.000</span>.</dd></div>
     <div><dt>Desarrollo</dt><dd><span class="n">$0</span> con perfil estándar. Curva propia: <span class="n">$700.000</span> una vez. <span class="pending">Exclusiva de Casa Forja.</span></dd></div>
+    <div><dt>Almacenamiento</dt><dd>Sin costo las primeras <span class="n">48 h</span>. Después, <span class="n">$1.500</span> por kg al día.</dd></div>
+    <div><dt>Café verde</dt><dd><span class="pending">Si su precio varía más de 10%, ajustamos tarifas con 30 días de aviso.</span></dd></div>
+    <div><dt>Orígenes Premium</dt><dd>Geisha y microlotes de subasta se cotizan aparte.</dd></div>
+    <div><dt>Tabla nutricional</dt><dd><span class="n">$1.100.000</span>, ensayo en laboratorio acreditado.</dd></div>
+    <div><dt>Afiliación INVIMA</dt><dd><span class="n">$800.000</span>, aplica para Cold Brew.</dd></div>
+    <div><dt>Facturación</dt><dd>Factura electrónica con el RUT de Casa Forja. Servicios antes de IVA.</dd></div>
   </dl>
-  <details class="more">
-    <summary>Condiciones completas</summary>
-    <div>
-      <dl class="terms" style="border-top:0;margin-top:0">
-        <div><dt>Almacenamiento</dt><dd>Sin costo las primeras <span class="n">48 h</span>. Después, <span class="n">$1.500</span> por kg al día.</dd></div>
-        <div><dt>Café verde</dt><dd><span class="pending">Si su precio varía más de 10%, ajustamos tarifas con 30 días de aviso.</span></dd></div>
-        <div><dt>Orígenes Premium</dt><dd>Geisha y microlotes de subasta se cotizan aparte.</dd></div>
-        <div><dt>Tabla nutricional</dt><dd><span class="n">$1.100.000</span>, ensayo en laboratorio acreditado.</dd></div>
-        <div><dt>Afiliación INVIMA</dt><dd><span class="n">$800.000</span>, aplica para Cold Brew.</dd></div>
-        <div><dt>Facturación</dt><dd>Factura electrónica con el RUT de Casa Forja. Servicios antes de IVA.</dd></div>
-      </dl>
-    </div>
-  </details>
 </section>
 
 <!-- PEDIDO -->
@@ -436,7 +429,7 @@ footer .meta{flex-direction:column;gap:2px}
         <p class="tnote small" id="kgProj" style="margin-top:6px"></p></div>
       <div class="field"><span>Entrega</span>
         <div class="seg" data-key="ship">
-          <button type="button" data-v="0" aria-pressed="true">Recojo en lab (gratis)</button>
+          <button type="button" data-v="0" aria-pressed="true">Oficina Salentino (gratis)</button>
           <button type="button" data-v="20000" aria-pressed="false">Área Metropolitana</button>
           <button type="button" data-v="50000" aria-pressed="false">El Retiro</button>
         </div></div>
@@ -550,7 +543,7 @@ footer .meta{flex-direction:column;gap:2px}
     var notes = [];
     if(effKg < kg) notes.push("Ajustado a bolsas completas: " + units + " × " + g + " g.");
     $("rNote").textContent = notes.join(" ");
-    var shipTxt = state.ship === 0 ? "Recojo en lab (gratis)" : (state.ship === 20000 ? "Envío Área Metropolitana" : "Envío a El Retiro");
+    var shipTxt = state.ship === 0 ? "Recoger en oficina Salentino (gratis)" : (state.ship === 20000 ? "Envío Área Metropolitana" : "Envío a El Retiro");
     var waLink = wa("Hola Salentino, quiero confirmar un pedido para Casa Forja:\nLínea: " + NAMES[state.line] +
       "\nFormato: " + g + " g\nBolsas: " + units + " (" + effKg + " kg)\nNivel: " + TIERS[t] +
       "\nPrecio por bolsa: " + fmt(unit) + " + IVA\nEntrega: " + shipTxt + "\nTotal a pagar: " + fmt(total) + "\nAnticipo 50%: " + fmt(dep));
