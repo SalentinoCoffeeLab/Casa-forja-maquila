@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta Maquila — Salentino Coffee Lab × Casa Forja</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap');
+
+  :root {
+    --black: #0A0A0A;
+    --white: #F5F0EB;
+    --orange: #E05206;
+    --orange-dim: #E0520610;
+    --orange-20: #E0520633;
+    --gray-05: #EDEAE5;
+    --gray-10: #E8E3DE;
+    --gray-20: #D4CFC9;
+    --gray-50: #8A857F;
+    --gray-80: #3A3835;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'DM Sans', -apple-system, sans-serif;
+    --mono: 'Space Mono', 'Courier New', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    background: var(--black);
+  }
+
+  body {
+    font-family: var(--body);
+    color: var(--black);
+    background: var(--white);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── CURSOR DOT ── */
+  .cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    background: var(--orange);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    mix-blend-mode: difference;
+    will-change: transform;
+    opacity: 0;
+  }
+
+  @media (hover: none) { .cursor-dot { display: none; } }
+
+  /* ── PROGRESS BAR ── */
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    background: var(--orange);
+    z-index: 9998;
+    transform-origin: left;
+    will-change: transform;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--black);
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero__grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--gray-80) 1px, transparent 1px),
+      linear-gradient(90deg, var(--gray-80) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.12;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  .hero__molecule {
+    position: absolute;
+    top: 10%;
+    right: 8%;
+    width: 240px;
+    height: 240px;
+    opacity: 0.05;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  .hero__molecule svg { width: 100%; height: 100%; }
+
+  .hero__sticker {
+    position: absolute;
+    top: 2.5rem;
+    right: 2.5rem;
+    border: 1px solid var(--gray-80);
+    padding: 0.6rem 0.9rem;
+    font-family: var(--mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray-50);
+    text-align: right;
+    line-height: 1.7;
+    opacity: 0;
+    transition: border-color 0.3s;
+  }
+
+  .hero__sticker:hover { border-color: var(--orange); }
+  .hero__sticker strong { color: var(--orange); font-weight: 700; }
+
+  .hero__tag {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 0.75rem;
+    opacity: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero__tag::before {
+    content: '';
+    width: 20px;
+    height: 1px;
+    background: var(--orange);
+  }
+
+  .hero__title {
+    font-family: var(--display);
+    font-size: clamp(2.4rem, 6.5vw, 5.2rem);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    max-width: 900px;
+    opacity: 0;
+  }
+
+  .hero__title span { color: var(--orange); }
+
+  .hero__meta {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--gray-80);
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray-50);
+    opacity: 0;
+  }
+
+  .hero__meta strong { color: var(--white); font-weight: 400; }
+
+  .hero__logo {
+    position: absolute;
+    top: 2.5rem;
+    left: 2.5rem;
+    height: 28px;
+    opacity: 0;
+    will-change: transform;
+  }
+
+  .hero__palmera {
+    position: absolute;
+    bottom: 15%;
+    right: 4%;
+    height: 180px;
+    opacity: 0.04;
+    pointer-events: none;
+    will-change: transform;
+    filter: brightness(0) invert(1);
+  }
+
+  .hero__scroll-cue {
+    position: absolute;
+    bottom: 2.5rem;
+    right: 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray-50);
+    opacity: 0;
+  }
+
+  .hero__scroll-cue .line {
+    width: 24px;
+    height: 1px;
+    background: var(--orange);
+    transform-origin: left;
+    will-change: transform;
+  }
+
+  .hero__watermark {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 2.5rem;
+    font-family: var(--mono);
+    font-size: 0.45rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gray-80);
+    writing-mode: vertical-lr;
+    opacity: 0;
+  }
+
+  /* ── STICKER DIVIDER ── */
+  .sticker-divider {
+    background: var(--black);
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    font-family: var(--mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray-50);
+    border-top: 1px solid var(--gray-80);
+    border-bottom: 1px solid var(--gray-80);
+    overflow: hidden;
+    opacity: 0;
+  }
+
+  .sticker-divider span { white-space: nowrap; }
+  .sticker-divider .dot { color: var(--orange); }
+  .sticker-divider .sltno {
+    font-weight: 700;
+    font-size: 0.6rem;
+    color: var(--white);
+    letter-spacing: 0.3em;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 7rem 2.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section--full { max-width: 100%; padding: 7rem 2.5rem; }
+  .section--dark { background: var(--black); color: var(--white); max-width: 100%; }
+  .section--dark .section__label { color: var(--orange); }
+
+  .section__label {
+    font-family: var(--mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gray-50);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .section__label::before {
+    content: '';
+    width: 20px;
+    height: 1px;
+    background: var(--orange);
+    display: block;
+  }
+
+  h2 {
+    font-family: var(--display);
+    font-size: clamp(1.6rem, 3.8vw, 2.6rem);
+    font-weight: 600;
+    line-height: 1.15;
+    margin-bottom: 2rem;
+    letter-spacing: -0.02em;
+  }
+
+  h2 span { color: var(--orange); }
+
+  /* Split text word wrapper */
+  .word { display: inline-block; overflow: hidden; vertical-align: top; }
+  .word-inner { display: inline-block; will-change: transform; }
+
+  h3 {
+    font-family: var(--display);
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: var(--orange);
+    letter-spacing: 0;
+  }
+
+  p, li {
+    font-family: var(--body);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--gray-80);
+  }
+
+  .section--dark p, .section--dark li { color: var(--gray-20); }
+  p + p { margin-top: 1.25rem; }
+
+  .intro__text { max-width: 720px; }
+
+  .intro__text p:first-of-type {
+    font-size: 1.1rem;
+    line-height: 1.75;
+    color: var(--black);
+    font-weight: 400;
+  }
+
+  .section--dark .intro__text p:first-of-type { color: var(--white); }
+
+  /* ── PROCESS FLOW (SEARCH · TEST · ROAST · REFINE) ── */
+  .process-flow {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin: 3rem 0 1rem;
+    background: var(--orange);
+  }
+
+  .process-flow__step {
+    background: var(--black);
+    padding: 2rem 1.25rem;
+    text-align: center;
+    transition: background 0.3s;
+    cursor: default;
+  }
+
+  .process-flow__step:hover { background: #151515; }
+
+  .process-flow__step span {
+    display: block;
+    font-family: var(--display);
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  .process-flow__step small {
+    display: block;
+    margin-top: 0.5rem;
+    font-family: var(--body);
+    font-size: 0.72rem;
+    color: var(--gray-50);
+    line-height: 1.4;
+    letter-spacing: 0;
+  }
+
+  .process-flow__step .num {
+    font-family: var(--display);
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--orange);
+    display: block;
+    margin-bottom: 0.75rem;
+    transition: transform 0.3s;
+  }
+
+  .process-flow__step:hover .num { transform: scale(1.15); }
+
+  /* ── PROTOCOL STEPS ── */
+  .protocol {
+    display: grid;
+    gap: 0;
+    margin-top: 3rem;
+    counter-reset: step;
+  }
+
+  .protocol__step {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 1.5rem;
+    padding: 2rem 0;
+    border-top: 1px solid var(--gray-80);
+    transition: background 0.3s;
+  }
+
+  .protocol__step:hover { background: rgba(224, 82, 6, 0.03); }
+
+  .protocol__step::before {
+    counter-increment: step;
+    content: counter(step, decimal-leading-zero);
+    font-family: var(--display);
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--orange);
+    line-height: 1;
+  }
+
+  .protocol__step h3 {
+    color: var(--white);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.5rem;
+  }
+
+  .protocol__step p { font-size: 0.88rem; line-height: 1.65; }
+
+  /* ── ESQUEMA GRID ── */
+  .esquema-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 3rem;
+    background: var(--orange);
+  }
+
+  .esquema-card {
+    background: var(--black);
+    padding: 2.5rem 2rem;
+    transition: background 0.3s;
+  }
+
+  .esquema-card:hover { background: #111; }
+
+  .esquema-card__label {
+    font-family: var(--mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .esquema-card__label::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border: 1px solid var(--orange);
+    display: block;
+    transition: transform 0.3s;
+  }
+
+  .esquema-card:hover .esquema-card__label::before { transform: rotate(45deg); }
+
+  .esquema-card ul { list-style: none; padding: 0; }
+
+  .esquema-card li {
+    font-size: 0.85rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--gray-80);
+    color: var(--gray-20);
+    transition: color 0.2s, padding-left 0.2s;
+  }
+
+  .esquema-card li:hover { color: var(--white); padding-left: 0.5rem; }
+  .esquema-card li:last-child { border: none; }
+
+  /* ── TABLES ── */
+  .table-wrap {
+    overflow-x: auto;
+    margin-top: 2rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+  }
+
+  thead th {
+    background: var(--black);
+    color: var(--white);
+    padding: 0.9rem 1rem;
+    text-align: left;
+    font-family: var(--display);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: 0.6rem;
+    white-space: nowrap;
+  }
+
+  tbody td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--gray-10);
+    vertical-align: top;
+    font-family: var(--body);
+    font-size: 0.85rem;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+
+  tbody tr { cursor: default; }
+  tbody tr:hover td { background: var(--orange-dim); }
+
+  td.price {
+    font-family: var(--mono);
+    font-weight: 700;
+    color: var(--black);
+  }
+
+  td.highlight {
+    color: var(--orange);
+    font-family: var(--mono);
+    font-weight: 700;
+  }
+
+  .table-title {
+    font-family: var(--display);
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    margin-top: 3rem;
+  }
+
+  .table-title:first-of-type { margin-top: 0; }
+
+  .table-subtitle {
+    font-family: var(--body);
+    font-size: 0.8rem;
+    color: var(--gray-50);
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
+
+  /* ── TIER CARDS ── */
+  .tier-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin: 2rem 0 3rem;
+    background: var(--orange);
+  }
+
+  .tier-card {
+    background: var(--black);
+    padding: 2rem 1.5rem;
+    transition: background 0.3s;
+    cursor: default;
+    will-change: transform;
+  }
+
+  .tier-card:hover { background: #151515; }
+
+  .tier-card__name {
+    font-family: var(--mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 0.4rem;
+  }
+
+  .tier-card__range {
+    font-family: var(--display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.75rem;
+  }
+
+  .tier-card__desc {
+    font-family: var(--body);
+    font-size: 0.75rem;
+    color: var(--gray-50);
+    line-height: 1.5;
+  }
+
+  /* ── TARIFA RESUMEN ── */
+  .tarifa-resumen {
+    margin-top: 3rem;
+    padding: 2.5rem;
+    background: var(--black);
+    border: 1px solid var(--gray-80);
+    position: relative;
+    transition: border-color 0.4s;
+  }
+
+  .tarifa-resumen:hover { border-color: var(--orange); }
+
+  .tarifa-resumen::before {
+    content: 'EVERY VARIABLE MATTERS';
+    position: absolute;
+    top: -0.5rem;
+    right: 1.5rem;
+    background: var(--black);
+    padding: 0 0.75rem;
+    font-family: var(--mono);
+    font-size: 0.45rem;
+    letter-spacing: 0.3em;
+    color: var(--orange);
+  }
+
+  .tarifa-resumen .table-title { color: var(--white); margin-top: 0; }
+  .tarifa-resumen .table-subtitle { color: var(--gray-50); margin-bottom: 1.5rem; }
+
+  .tarifa-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .tarifa-card {
+    background: var(--gray-80);
+    padding: 2rem;
+    transition: background 0.3s;
+  }
+
+  .tarifa-card:hover { background: #444; }
+
+  .tarifa-card__formato {
+    font-family: var(--display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 1.25rem;
+  }
+
+  .tarifa-card__formato span {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--gray-50);
+  }
+
+  .tarifa-card__precios {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .tarifa-card__label {
+    font-family: var(--mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray-50);
+    margin-bottom: 0.3rem;
+    line-height: 1.4;
+  }
+
+  .tarifa-card__precio {
+    font-family: var(--mono);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .tarifa-card__precio--vol { color: var(--orange); }
+
+  .tarifa-card__ahorro {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--orange);
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--orange-20);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── REGLAS ── */
+  .reglas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2px;
+    margin-top: 3rem;
+    background: var(--gray-10);
+  }
+
+  .regla {
+    background: var(--white);
+    padding: 2rem;
+    transition: background 0.3s;
+    cursor: default;
+  }
+
+  .regla:hover { background: var(--gray-05); }
+
+  .regla__icon {
+    font-family: var(--mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .regla__icon::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--orange);
+    display: block;
+    transition: transform 0.3s;
+  }
+
+  .regla:hover .regla__icon::before { transform: rotate(45deg) scale(1.2); }
+
+  .regla h3 {
+    font-size: 0.8rem;
+    color: var(--black);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.5rem;
+  }
+
+  .regla p { font-size: 0.82rem; line-height: 1.6; }
+
+  /* ── ACTIVACION ── */
+  .activacion {
+    background: var(--black);
+    color: var(--white);
+    padding: 7rem 2.5rem;
+    max-width: 100%;
+    position: relative;
+  }
+
+  .activacion__inner { max-width: 900px; margin: 0 auto; }
+
+  .activacion__steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2px;
+    margin-top: 3rem;
+    counter-reset: actstep;
+    background: var(--orange);
+  }
+
+  .activacion__step {
+    padding: 2rem;
+    background: var(--gray-80);
+    transition: background 0.3s;
+    cursor: default;
+  }
+
+  .activacion__step:hover { background: #444; }
+
+  .activacion__step::before {
+    counter-increment: actstep;
+    content: counter(actstep, decimal-leading-zero);
+    font-family: var(--display);
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--orange);
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .activacion__step h3 {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+
+  .activacion__step p {
+    font-size: 0.82rem;
+    color: var(--gray-20);
+    line-height: 1.55;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--black);
+    color: var(--gray-50);
+    padding: 3rem 2.5rem;
+    border-top: 1px solid var(--gray-80);
+  }
+
+  .footer__inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .footer__left { display: flex; flex-direction: column; gap: 0.75rem; }
+  .footer img { height: 32px; opacity: 1; }
+
+  .footer__tagline {
+    font-family: var(--display);
+    font-size: 0.8rem;
+    color: var(--white);
+    letter-spacing: 0.04em;
+  }
+
+  .footer__info {
+    font-family: var(--mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.8;
+    color: var(--gray-50);
+  }
+
+  .footer__right {
+    text-align: right;
+    font-family: var(--mono);
+    font-size: 0.45rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gray-50);
+    line-height: 1.8;
+  }
+
+  /* ── BRAND BADGE ── */
+  .brand-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--gray-20);
+    padding: 0.4rem 0.75rem;
+    font-family: var(--mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gray-50);
+    margin-top: 1.5rem;
+    transition: border-color 0.3s, color 0.3s;
+    cursor: default;
+  }
+
+  .brand-badge:hover { border-color: var(--orange); color: var(--orange); }
+  .brand-badge .sep { color: var(--orange); }
+
+  /* ── NOTA ── */
+  .nota {
+    margin-top: 1.5rem;
+    padding: 1rem 1.25rem;
+    border-left: 2px solid var(--orange);
+    font-family: var(--body);
+    font-size: 0.82rem;
+    color: var(--gray-50);
+    line-height: 1.6;
+  }
+
+  .nota strong { color: var(--white); font-weight: 500; }
+
+  /* ── CONFIGURADOR ── */
+  .configurador {
+    background: var(--black);
+    color: var(--white);
+    padding: 7rem 2.5rem;
+    max-width: 100%;
+  }
+
+  .configurador__inner { max-width: 900px; margin: 0 auto; }
+
+  .config-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 3rem;
+    background: var(--orange);
+  }
+
+  .config-panel {
+    background: var(--black);
+    padding: 2.5rem 2rem;
+  }
+
+  .config-group {
+    margin-bottom: 2rem;
+  }
+
+  .config-group:last-child { margin-bottom: 0; }
+
+  .config-group__label {
+    font-family: var(--mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+
+  .config-options {
+    display: flex;
+    gap: 2px;
+  }
+
+  .config-opt {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    background: var(--gray-80);
+    border: 1px solid transparent;
+    color: var(--gray-20);
+    font-family: var(--display);
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+    -webkit-appearance: none;
+    appearance: none;
+    outline: none;
+  }
+
+  .config-opt:hover { background: #444; }
+
+  .config-opt.active {
+    border-color: var(--orange);
+    color: var(--white);
+    background: rgba(224, 82, 6, 0.15);
+  }
+
+  .config-qty {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .config-qty__input {
+    width: 100%;
+    flex: 1;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    background: var(--gray-80);
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+  }
+
+  .config-qty__input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    background: var(--orange);
+    border-radius: 50%;
+    cursor: grab;
+    border: 2px solid var(--black);
+  }
+
+  .config-qty__input::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    background: var(--orange);
+    border-radius: 50%;
+    cursor: grab;
+    border: 2px solid var(--black);
+  }
+
+  .config-qty__val {
+    font-family: var(--mono);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--white);
+    min-width: 70px;
+    text-align: right;
+  }
+
+  .config-tier-badge {
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 0.3rem 0.6rem;
+    font-family: var(--mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--orange);
+    border: 1px solid var(--orange);
+  }
+
+  /* Config summary panel */
+  .config-summary {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .config-summary__line {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--gray-80);
+    font-family: var(--body);
+    font-size: 0.85rem;
+    color: var(--gray-20);
+  }
+
+  .config-summary__line:last-of-type { border: none; }
+
+  .config-summary__line span:last-child {
+    font-family: var(--mono);
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .config-summary__total {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--orange);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .config-summary__total-label {
+    font-family: var(--display);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--gray-50);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .config-summary__total-val {
+    font-family: var(--display);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--orange);
+  }
+
+  /* WhatsApp CTA */
+  .btn-wa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    width: 100%;
+    margin-top: 1.5rem;
+    padding: 1rem 2rem;
+    background: #25D366;
+    color: var(--white);
+    font-family: var(--display);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .btn-wa:hover { background: #1fb855; transform: scale(1.02); }
+  .btn-wa:active { transform: scale(0.98); }
+
+  .btn-wa svg { width: 20px; height: 20px; fill: var(--white); flex-shrink: 0; }
+
+  /* ── REVEAL HELPERS ── */
+  .reveal { opacity: 0; will-change: transform, opacity; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    .hero { padding: 1.5rem; }
+    .hero__sticker { display: none; }
+    .hero__watermark { display: none; }
+    .hero__palmera { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .esquema-grid { grid-template-columns: 1fr; }
+    .hero__meta { flex-direction: column; gap: 0.5rem; }
+    .protocol__step { grid-template-columns: 1fr; gap: 0.5rem; }
+    .protocol__step::before { font-size: 1.2rem; }
+    .process-flow { grid-template-columns: 1fr 1fr; }
+    .tier-strip { grid-template-columns: 1fr; }
+    .tarifa-cards { grid-template-columns: 1fr; }
+    .tarifa-card__precios { grid-template-columns: 1fr; gap: 0.75rem; }
+    .tarifa-resumen { padding: 1.5rem; }
+    .activacion { padding: 4rem 1.5rem; }
+    .config-grid { grid-template-columns: 1fr; }
+    .config-options { flex-wrap: wrap; }
+    .config-summary__total-val { font-size: 1.5rem; }
+    .configurador { padding: 4rem 1.5rem; }
+    .activacion__steps { grid-template-columns: 1fr; }
+    .sticker-divider { gap: 1rem; font-size: 0.45rem; }
+    .sticker-divider .hide-mobile { display: none; }
+    table { font-size: 0.68rem; }
+    tbody td, thead th { padding: 0.6rem 0.75rem; }
+    .footer__inner { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+    .footer__right { text-align: left; }
+  }
+
+  @media (max-width: 400px) {
+    .tarifa-card__precios { grid-template-columns: 1fr; }
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    .hero { min-height: auto; padding: 2rem; page-break-after: always; }
+    .hero__grid, .hero__molecule, .hero__scroll-cue, .hero__watermark, .sticker-divider, .cursor-dot, .progress-bar { display: none; }
+    section { padding: 2rem 0; }
+    .section--dark { background: white; color: black; }
+    * { opacity: 1 !important; transform: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Cursor follower -->
+<div class="cursor-dot"></div>
+
+<!-- Scroll progress bar -->
+<div class="progress-bar"></div>
+
+<!-- ═══════════ HERO ═══════════ -->
+<header class="hero">
+  <div class="hero__grid" data-parallax="0.08"></div>
+
+  <div class="hero__molecule" data-parallax="0.15">
+    <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1" opacity="0.6">
+      <line x1="60" y1="80" x2="80" y2="50"/><line x1="80" y1="50" x2="120" y2="50"/>
+      <line x1="120" y1="50" x2="140" y2="80"/><line x1="140" y1="80" x2="120" y2="110"/>
+      <line x1="120" y1="110" x2="80" y2="110"/><line x1="80" y1="110" x2="60" y2="80"/>
+      <line x1="120" y1="110" x2="140" y2="140"/><line x1="140" y2="140" x2="160" y2="120"/>
+      <line x1="140" y1="140" x2="140" y2="170"/><line x1="60" y1="80" x2="30" y2="80"/>
+      <line x1="80" y1="50" x2="80" y2="20"/><line x1="140" y1="80" x2="170" y2="80"/>
+      <circle cx="60" cy="80" r="3" fill="currentColor"/><circle cx="80" cy="50" r="3" fill="currentColor"/>
+      <circle cx="120" cy="50" r="3" fill="currentColor"/><circle cx="140" cy="80" r="3" fill="currentColor"/>
+      <circle cx="120" cy="110" r="3" fill="currentColor"/><circle cx="80" cy="110" r="3" fill="currentColor"/>
+      <circle cx="140" cy="140" r="3" fill="currentColor"/>
+    </svg>
+  </div>
+
+  <img src="assets/logo-blanco.png" alt="Salentino" class="hero__logo">
+
+  <div class="hero__sticker">
+    <strong>SLTNO</strong> ® COFFEE ROASTERS LAB<br>
+    TEST:01:FC:2027* &nbsp; MDE.COL<br>
+    EVERY VARIABLE MATTERS &nbsp; <span style="font-size:1rem;color:var(--orange);vertical-align:middle;">↗</span>
+  </div>
+  <img src="assets/palmera.png" alt="" class="hero__palmera">
+
+  <span class="hero__watermark">EVERY VARIABLE MATTERS &middot; SALENTINO.CO</span>
+
+  <div>
+    <p class="hero__tag">Propuesta de maquila — Marca blanca</p>
+    <h1 class="hero__title" data-split>El ultimo sabor en la mesa debe llevar <span>su firma.</span></h1>
+    <div class="hero__meta">
+      <div><strong>Para</strong> Casa Forja — El Retiro, Antioquia &nbsp; 06°03'N 75°30'W</div>
+      <div><strong>De</strong> Salentino Coffee Lab — Envigado &nbsp; CHARGE / 2026</div>
+    </div>
+  </div>
+
+  <div class="hero__scroll-cue">
+    <div class="line"></div>
+    Scroll
+  </div>
+</header>
+
+<!-- ═══ STICKER DIVIDER ═══ -->
+<div class="sticker-divider">
+  <span class="sltno">SLTNO</span>
+  <span class="dot">&middot;</span>
+  <span>Process / Profile / Precision</span>
+  <span class="dot">&middot;</span>
+  <span class="hide-mobile">Fair Trade / Coffee</span>
+  <span class="hide-mobile dot">&middot;</span>
+  <span>Tostado al detalle</span>
+  <span class="dot">&middot;</span>
+  <span>MDE.COL</span>
+</div>
+
+<!-- ═══════════ CONTEXTO ═══════════ -->
+<section>
+  <p class="section__label reveal">00 — Contexto</p>
+  <div class="intro__text reveal">
+    <p>Casa Forja ya resolvio lo mas dificil: construir criterio gastronomico y una clientela que confia en su mesa.</p>
+    <p>Sin embargo, cuando un restaurante decide poner su nombre en una bolsa de cafe para llevar a casa, asume un riesgo silencioso.</p>
+    <p>En la maquila tradicional de cafe, el primer lote suele salir bien. El problema aparece en el cuarto: curvas de tueste inconsistentes, moliendas descalibradas que sobreextraen en casa y bolsas selladas sin reposo que se inflan o pierden aromaticos en la estanteria.</p>
+    <p>Cuando eso ocurre, el cliente no recuerda al tostador; recuerda la marca impresa en el empaque.</p>
+  </div>
+  <div class="brand-badge reveal">
+    <span>Cada</span> <span class="sep">(</span><span>variable</span><span class="sep">)</span> <span>importa</span>
+  </div>
+</section>
+
+<!-- ═══════════ PREMISA ═══════════ -->
+<section>
+  <p class="section__label reveal">01 — Premisa</p>
+  <h2 class="reveal" data-split>Toda la obsesion ocurre <span>antes de la taza.</span></h2>
+  <div class="intro__text reveal">
+    <p>Ustedes ponen la marca y el canal; nosotros ejecutamos la custodia tecnica del grano con rigor de laboratorio para que cada bolsa de Casa Forja sepa exactamente igual hoy y dentro de seis meses.</p>
+  </div>
+</section>
+
+<!-- ═══════════ PROTOCOLO ═══════════ -->
+<section class="section--dark section--full">
+  <div style="max-width:900px;margin:0 auto;">
+    <p class="section__label reveal">02 — El mecanismo</p>
+    <h2 class="reveal" data-split>Tostion intencional y <span>metrologia de lote</span></h2>
+    <div class="intro__text reveal">
+      <p>No trabajamos por intuicion ni por volumen ciego. Cada lote destinado a Casa Forja atraviesa un protocolo cerrado:</p>
+    </div>
+
+    <div class="process-flow">
+      <div class="process-flow__step reveal">
+        <span class="num">S</span>
+        <span>Search</span>
+        <small>Seleccion de verde trazable</small>
+      </div>
+      <div class="process-flow__step reveal">
+        <span class="num">T</span>
+        <span>Test</span>
+        <small>Muestra de tueste y catacion</small>
+      </div>
+      <div class="process-flow__step reveal">
+        <span class="num">R</span>
+        <span>Roast</span>
+        <small>Curva replicable por lote</small>
+      </div>
+      <div class="process-flow__step reveal">
+        <span class="num">R</span>
+        <span>Refine</span>
+        <small>Auditoria antes de despacho</small>
+      </div>
+    </div>
+
+    <div class="protocol">
+      <div class="protocol__step reveal">
+        <div>
+          <h3>Materia prima trazable</h3>
+          <p>Grano 100% Arabica (Caturra y Castillo, beneficio lavado) proveniente de Finca La Divisa (Salento, Quindio — 1.850 msnm). Perfil balanceado con notas limpias a panela, cacao y acidez citrica media. Para origenes premium: seleccionamos cafes de todo Colombia — variedades como Pink Bourbon, Sidra, Tabi y Geisha de Huila, Narino, Cauca, Sierra Nevada y Santander.</p>
+        </div>
+      </div>
+      <div class="protocol__step reveal">
+        <div>
+          <h3>Repetibilidad termica</h3>
+          <p>Tostion ejecutada en Aillio Bullet o Diedrich 12 kg, controlando cada variable: temperatura de carga, rate of rise, tiempo de desarrollo y color final (Agtron).</p>
+        </div>
+      </div>
+      <div class="protocol__step reveal">
+        <div>
+          <h3>Desgasificacion controlada (48–72 h)</h3>
+          <p>Ningun lote se muele ni se sella en caliente. El cafe reposa en ambiente controlado para estabilizar el CO2 y fijar los precursores aromaticos antes de tocar el molino.</p>
+        </div>
+      </div>
+      <div class="protocol__step reveal">
+        <div>
+          <h3>Molienda calibrada por metodo</h3>
+          <p>Entregamos el pedido dividido sin costo adicional entre grano entero y cuatro granulometrias exactas: Espresso (fina), Filtro / V60 / Chemex (media), Greca / Moka (media-fina) y Prensa Francesa (gruesa).</p>
+        </div>
+      </div>
+      <div class="protocol__step reveal">
+        <div>
+          <h3>Auditoria de liberacion</h3>
+          <p>Catacion obligatoria antes de autorizar el despacho hacia El Retiro.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ ESQUEMA OPERATIVO ═══════════ -->
+<section class="section--dark section--full" style="padding-top:0;">
+  <div style="max-width:900px;margin:0 auto;">
+    <p class="section__label reveal">03 — Esquema operativo</p>
+    <h2 class="reveal" data-split>Marca Blanca: <span>su linea,</span> nuestra planta</h2>
+    <div class="intro__text reveal">
+      <p>Disenado para que Casa Forja opere su propia linea sin invertir en maquinaria, personal de planta ni desarrollos iniciales.</p>
+    </div>
+
+    <div class="esquema-grid">
+      <div class="esquema-card reveal">
+        <p class="esquema-card__label">Casa Forja aporta</p>
+        <ul>
+          <li>Bolsas con valvula desgasificadora</li>
+          <li>Etiquetas listas para aplicar</li>
+          <li>+3% adicional como margen de calibracion</li>
+        </ul>
+      </div>
+      <div class="esquema-card reveal">
+        <p class="esquema-card__label">Salentino ejecuta</p>
+        <ul>
+          <li>Seleccion de grano verde</li>
+          <li>Tueste y molienda calibrada</li>
+          <li>Dosificacion por peso exacto</li>
+          <li>Sellado termico hermetico</li>
+          <li>Aplicacion de hasta 2 etiquetas / bolsa</li>
+          <li>Embalaje en cajas</li>
+        </ul>
+      </div>
+    </div>
+    <div class="nota reveal">
+      Costo de desarrollo inicial: <strong>$0 COP</strong> al operar sobre el perfil estandar validado. Curva exclusiva a medida: pago unico de $700.000 COP.
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STICKER DIVIDER ═══ -->
+<div class="sticker-divider">
+  <span class="hide-mobile">No dejamos de buscar</span>
+  <span class="hide-mobile dot">&middot;</span>
+  <span class="sltno">PURO</span>
+  <span class="dot">&middot;</span>
+  <span>Elaborado al detalle</span>
+  <span class="dot">&middot;</span>
+  <span>Every Variable Matters</span>
+</div>
+
+<!-- ═══════════ TARIFARIO ═══════════ -->
+<section>
+  <p class="section__label reveal">04 — Tarifario preferencial</p>
+  <h2 class="reveal" data-split>Valores <span>Casa Forja</span></h2>
+
+  <div class="intro__text reveal" style="margin-bottom:0;">
+    <p style="font-size:0.95rem;">Tres niveles de volumen mensual. Mayor compromiso, mejor tarifa.</p>
+  </div>
+
+  <div class="tier-strip">
+    <div class="tier-card reveal">
+      <p class="tier-card__name">Piloto</p>
+      <p class="tier-card__range">6 – 11 kg</p>
+      <p class="tier-card__desc">Lote de prueba. Ideal para validar el producto con sus clientes.</p>
+    </div>
+    <div class="tier-card reveal">
+      <p class="tier-card__name">Base</p>
+      <p class="tier-card__range">12 – 29 kg</p>
+      <p class="tier-card__desc">Operacion mensual estandar. 1 batch completo Diedrich.</p>
+    </div>
+    <div class="tier-card reveal">
+      <p class="tier-card__name">Volumen</p>
+      <p class="tier-card__range">30+ kg / mes</p>
+      <p class="tier-card__desc">Tarifa preferencial. Programacion de produccion dedicada.</p>
+    </div>
+  </div>
+
+  <p class="table-title reveal">1. Cafe tostado — Marca Blanca</p>
+  <p class="table-subtitle reveal">Incluye materia prima Salentino, tueste de precision, molienda calibrada, sellado hermetico, aplicacion de hasta 2 etiquetas y embalaje. El cliente provee bolsas con valvula y etiquetas. Valores antes de IVA (5%).</p>
+  <div class="table-wrap reveal">
+    <table>
+      <thead>
+        <tr>
+          <th>Linea</th>
+          <th>Formato</th>
+          <th>Piloto (6–11 kg)</th>
+          <th>Base (12–29 kg)</th>
+          <th>Volumen (30+ kg)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Serie Base</td><td>250 g</td><td class="price">$32.500</td><td class="price">$29.500</td><td class="price highlight">$27.500</td></tr>
+        <tr><td>Serie Base</td><td>454 g</td><td class="price">$48.000</td><td class="price">$44.000</td><td class="price highlight">$41.000</td></tr>
+        <tr><td>Origenes Premium</td><td>250 g</td><td class="price">$53.000</td><td class="price">$50.000</td><td class="price highlight">$47.500</td></tr>
+        <tr><td>Origenes Premium</td><td>454 g</td><td class="price">$82.000</td><td class="price">$77.000</td><td class="price highlight">$73.000</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="reveal" style="margin-top:0.75rem;font-size:0.75rem;color:var(--gray-50);">Serie Base: Caturra / Castillo lavado, Finca La Divisa (Salento, 1.850 msnm). Origenes Premium: seleccionamos cafes de todo Colombia — Huila, Narino, Cauca, Eje Cafetero, Sierra Nevada, Santander — variedades como Pink Bourbon, Sidra, Tabi y Geisha.</p>
+
+  <div class="tarifa-resumen reveal">
+    <p class="table-title">2. Su tarifa preferencial — Serie Base, IVA 5% incluido</p>
+    <p class="table-subtitle">Finca La Divisa, Salento — Caturra / Castillo, 1.850 msnm</p>
+    <div class="tarifa-cards">
+      <div class="tarifa-card">
+        <p class="tarifa-card__formato">250 g</p>
+        <div class="tarifa-card__precios">
+          <div>
+            <p class="tarifa-card__label">Piloto</p>
+            <p class="tarifa-card__precio" data-counter="34125">$0</p>
+          </div>
+          <div>
+            <p class="tarifa-card__label">Base</p>
+            <p class="tarifa-card__precio" data-counter="30975">$0</p>
+          </div>
+          <div>
+            <p class="tarifa-card__label">Volumen</p>
+            <p class="tarifa-card__precio tarifa-card__precio--vol" data-counter="28875">$0</p>
+          </div>
+        </div>
+        <p class="tarifa-card__ahorro">Ahorro Volumen vs Piloto: $5.250 / ud</p>
+      </div>
+      <div class="tarifa-card">
+        <p class="tarifa-card__formato">454 g <span>(1 lb)</span></p>
+        <div class="tarifa-card__precios">
+          <div>
+            <p class="tarifa-card__label">Piloto</p>
+            <p class="tarifa-card__precio" data-counter="50400">$0</p>
+          </div>
+          <div>
+            <p class="tarifa-card__label">Base</p>
+            <p class="tarifa-card__precio" data-counter="46200">$0</p>
+          </div>
+          <div>
+            <p class="tarifa-card__label">Volumen</p>
+            <p class="tarifa-card__precio tarifa-card__precio--vol" data-counter="43050">$0</p>
+          </div>
+        </div>
+        <p class="tarifa-card__ahorro">Ahorro Volumen vs Piloto: $7.350 / ud</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="table-title reveal">3. Cold Brew RTD — Botella PET 250 ml</p>
+  <p class="table-subtitle reveal">Llave en mano: cafe de especialidad Salentino, extraccion en frio 24 h, doble filtrado, botella PET cristal con tapa de seguridad, embalaje en cajas de 12 ud. Respaldo INVIMA RSA-0034-2025. Cliente provee etiquetas. Valores antes de IVA.</p>
+  <div class="table-wrap reveal">
+    <table>
+      <thead>
+        <tr>
+          <th>Nivel de lote</th>
+          <th>Volumen minimo</th>
+          <th>Tarifa unitaria</th>
+          <th>Valor lote minimo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Lote de Arranque</td><td>200 botellas</td><td class="price">$5.200</td><td class="price">$1.040.000</td></tr>
+        <tr><td>Lote Estandar</td><td>330 botellas</td><td class="price">$4.800</td><td class="price">$1.584.000</td></tr>
+        <tr><td>Lote Enterprise</td><td>1.200 botellas</td><td class="price">$4.400</td><td class="price">$5.280.000</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="table-title reveal">4. Cargos unicos y servicios opcionales</p>
+  <p class="table-subtitle reveal">Valores antes de IVA.</p>
+  <div class="table-wrap reveal">
+    <table>
+      <thead>
+        <tr>
+          <th>Concepto</th>
+          <th>Tarifa</th>
+          <th>Frecuencia</th>
+          <th>Condicion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Perfil o receta estandar Salentino</td><td class="highlight">$0</td><td>Unico</td><td>Sin costo de arranque</td></tr>
+        <tr><td>Desarrollo de curva o receta a medida</td><td class="price">$700.000</td><td>Unico</td><td>Curva exclusiva de tueste o formulacion Cold Brew</td></tr>
+        <tr><td>Analisis de tabla nutricional</td><td class="price">$1.100.000</td><td>Unico</td><td>Ensayo bromatologico ante laboratorio acreditado</td></tr>
+        <tr><td>Afiliacion de marca bajo INVIMA</td><td class="price">$800.000</td><td>Unico</td><td>Aplica para bebidas Cold Brew RTD</td></tr>
+        <tr><td>Etiquetado en planta (Cold Brew)</td><td class="price">$500 / ud</td><td>Por unidad</td><td>En cafe tostado ya incluido (hasta 2 stickers)</td></tr>
+        <tr><td>Gestion de lote incompleto (&lt; MOQ)</td><td class="price">$250.000</td><td>Por orden</td><td>Pedidos menores a 6 kg o 200 botellas</td></tr>
+        <tr><td>Despacho Area Metropolitana Medellin</td><td class="price">$20.000</td><td>Por orden</td><td>Envigado, Medellin, Itagui, Sabaneta, Bello, etc.</td></tr>
+        <tr><td>Despacho a tienda (El Retiro)</td><td class="price">$50.000</td><td>Por orden</td><td>Entrega directa en punto de venta</td></tr>
+        <tr><td>Almacenamiento post-produccion</td><td class="price">$1.500 / kg/dia</td><td>Diario</td><td>Primeras 48 h sin costo</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════ REGLAS ═══════════ -->
+<section>
+  <p class="section__label reveal">05 — Reglas de operacion</p>
+  <h2 class="reveal" data-split>Reglas claras</h2>
+
+  <div class="reglas">
+    <div class="regla reveal">
+      <p class="regla__icon">MOQ</p>
+      <h3>Pedido minimo</h3>
+      <p>6 kg de cafe tostado por orden (nivel Piloto). Para tarifa Base: minimo 12 kg (1 batch Diedrich). Pedidos inferiores a 6 kg: recargo fijo de $250.000 COP.</p>
+    </div>
+    <div class="regla reveal">
+      <p class="regla__icon">Entrega</p>
+      <h3>Tiempo</h3>
+      <p>5 a 7 dias habiles contados desde la recepcion fisica de bolsas y etiquetas en planta (Envigado).</p>
+    </div>
+    <div class="regla reveal">
+      <p class="regla__icon">Pago</p>
+      <h3>Forma de pago</h3>
+      <p>50% anticipo al confirmar la orden y entregar empaques. 50% restante previo al despacho.</p>
+    </div>
+    <div class="regla reveal">
+      <p class="regla__icon">Entrega</p>
+      <h3>Despacho</h3>
+      <p>Area Metropolitana de Medellin: $20.000 COP. Entrega en tienda (El Retiro): $50.000 COP. Recogida en planta Envigado: sin costo.</p>
+    </div>
+    <div class="regla reveal">
+      <p class="regla__icon">Almacenamiento</p>
+      <h3>Post-produccion</h3>
+      <p>Primeras 48 h sin costo. A partir del dia 3: $1.500 COP/kg/dia.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CONFIGURADOR INTERACTIVO ═══════════ -->
+<section class="configurador">
+  <div class="configurador__inner">
+    <p class="section__label reveal">06 — Arme su pedido</p>
+    <h2 class="reveal" data-split>Configure su <span>primer lote</span></h2>
+    <div class="intro__text reveal">
+      <p>Seleccione linea, formato y cantidad. El precio se calcula automaticamente segun el volumen. Al finalizar, envie la orden directamente por WhatsApp.</p>
+    </div>
+
+    <div class="config-grid reveal">
+      <!-- Left: controls -->
+      <div class="config-panel">
+        <div class="config-group">
+          <label class="config-group__label">Linea de cafe</label>
+          <div class="config-options" id="cfg-line">
+            <button class="config-opt active" data-val="base">Serie Base</button>
+            <button class="config-opt" data-val="premium">Origenes Premium</button>
+          </div>
+        </div>
+
+        <div class="config-group">
+          <label class="config-group__label">Formato</label>
+          <div class="config-options" id="cfg-format">
+            <button class="config-opt active" data-val="250">250 g</button>
+            <button class="config-opt" data-val="454">454 g (1 lb)</button>
+          </div>
+        </div>
+
+        <div class="config-group">
+          <label class="config-group__label">Cantidad (kg tostado)</label>
+          <div class="config-qty">
+            <input type="range" class="config-qty__input" id="cfg-qty" min="6" max="60" value="12" step="1">
+            <span class="config-qty__val" id="cfg-qty-val">12 kg</span>
+          </div>
+          <span class="config-tier-badge" id="cfg-tier-badge">BASE</span>
+        </div>
+
+        <div class="config-group">
+          <label class="config-group__label">Entrega</label>
+          <div class="config-options" id="cfg-delivery">
+            <button class="config-opt active" data-val="0">Recogida planta</button>
+            <button class="config-opt" data-val="20000">Area Metro ($20k)</button>
+            <button class="config-opt" data-val="50000">El Retiro ($50k)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: summary -->
+      <div class="config-panel config-summary">
+        <div>
+          <div class="config-summary__line">
+            <span>Linea</span>
+            <span id="sum-line">Serie Base</span>
+          </div>
+          <div class="config-summary__line">
+            <span>Formato</span>
+            <span id="sum-format">250 g</span>
+          </div>
+          <div class="config-summary__line">
+            <span>Cantidad</span>
+            <span id="sum-qty">12 kg</span>
+          </div>
+          <div class="config-summary__line">
+            <span>Unidades</span>
+            <span id="sum-units">48 bolsas</span>
+          </div>
+          <div class="config-summary__line">
+            <span>Nivel</span>
+            <span id="sum-tier" style="color:var(--orange)">BASE</span>
+          </div>
+          <div class="config-summary__line">
+            <span>Precio / ud (antes IVA)</span>
+            <span id="sum-price">$29.500</span>
+          </div>
+          <div class="config-summary__line">
+            <span>Subtotal</span>
+            <span id="sum-subtotal">$1.416.000</span>
+          </div>
+          <div class="config-summary__line">
+            <span>IVA 5%</span>
+            <span id="sum-iva">$70.800</span>
+          </div>
+          <div class="config-summary__line">
+            <span>Entrega</span>
+            <span id="sum-delivery">$0</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="config-summary__total">
+            <span class="config-summary__total-label">Total</span>
+            <span class="config-summary__total-val" id="sum-total">$1.486.800</span>
+          </div>
+
+          <a class="btn-wa" id="btn-wa" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Confirmar pedido por WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ ACTIVACION ═══════════ -->
+<section class="activacion">
+  <div class="activacion__inner">
+    <p class="section__label reveal">07 — Siguiente paso</p>
+    <h2 class="reveal" data-split>Activacion del <span>primer lote</span></h2>
+    <div class="intro__text reveal">
+      <p>Para programar el tueste y tener el primer lote de Casa Forja listo en 5 a 7 dias habiles, solo necesitamos cuatro confirmaciones:</p>
+    </div>
+
+    <div class="activacion__steps">
+      <div class="activacion__step reveal">
+        <h3>Desglose de orden</h3>
+        <p>Cantidad de bolsas de 250 g y/o 454 g, indicando cuantos kilos van en grano entero y cuantos en cada corte de molienda.</p>
+      </div>
+      <div class="activacion__step reveal">
+        <h3>Entrega de empaques</h3>
+        <p>Envio de bolsas y etiquetas a nuestra planta en Envigado.</p>
+      </div>
+      <div class="activacion__step reveal">
+        <h3>Anticipo del 50%</h3>
+        <p>Comprobante de transferencia sobre el valor del lote confirmado.</p>
+      </div>
+      <div class="activacion__step reveal">
+        <h3>Facturacion</h3>
+        <p>RUT actualizado de Casa Forja para emision de factura electronica.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__left">
+      <img src="assets/logo-blanco-texto.png" alt="Salentino">
+      <p class="footer__tagline">Cada variable importa.</p>
+      <p class="footer__info">
+        Salentino Coffee Lab — Envigado, Antioquia<br>
+        www.salentino.co &middot; @salentino.co
+      </p>
+    </div>
+    <div class="footer__right">
+      <img src="assets/palmera.png" alt="" style="height:40px;opacity:0.3;filter:brightness(0) invert(1);margin-bottom:0.5rem;display:block;margin-left:auto;"><br>
+      SLTNO ® Coffee Roasters Lab<br>
+      Test:01:FC:2027* &nbsp; MDE.COL<br>
+      Every Variable Matters &nbsp; ↗
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════ GSAP ═══════════ -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+const mm = gsap.matchMedia();
+
+mm.add({
+  isDesktop: "(min-width: 701px) and (hover: hover)",
+  isMobile: "(max-width: 700px)",
+  reduceMotion: "(prefers-reduced-motion: reduce)"
+}, (ctx) => {
+  const { isDesktop, reduceMotion } = ctx.conditions;
+  const dur = reduceMotion ? 0 : undefined; // skip animations for reduced-motion
+
+  // ── CURSOR FOLLOWER (desktop only, gsap.quickTo for performance) ──
+  if (isDesktop && !reduceMotion) {
+    const dot = document.querySelector('.cursor-dot');
+    const xTo = gsap.quickTo(dot, 'x', { duration: 0.4, ease: 'power3' });
+    const yTo = gsap.quickTo(dot, 'y', { duration: 0.4, ease: 'power3' });
+
+    document.addEventListener('mousemove', (e) => {
+      xTo(e.clientX - 4);
+      yTo(e.clientY - 4);
+    });
+    gsap.to(dot, { autoAlpha: 1, duration: 0.3, delay: 0.5 });
+  }
+
+  // ── SCROLL PROGRESS BAR ──
+  gsap.to('.progress-bar', {
+    scaleX: 1,
+    ease: 'none',
+    scrollTrigger: {
+      trigger: document.body,
+      start: 'top top',
+      end: 'bottom bottom',
+      scrub: 0.3
+    }
+  });
+  gsap.set('.progress-bar', { scaleX: 0 });
+
+  // ── HERO ENTRANCE ──
+  const heroTL = gsap.timeline({ defaults: { ease: 'power3.out', duration: reduceMotion ? 0 : 0.7 } });
+  heroTL
+    .fromTo('.hero__logo', { y: -12, autoAlpha: 0 }, { y: 0, autoAlpha: 1 }, 0.2)
+    .to('.hero__sticker', { autoAlpha: 1 }, 0.35)
+    .fromTo('.hero__tag', { y: 12, autoAlpha: 0 }, { y: 0, autoAlpha: 1 }, 0.4)
+    .fromTo('.hero__title', { y: 40, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: reduceMotion ? 0 : 1 }, 0.5)
+    .fromTo('.hero__meta', { y: 15, autoAlpha: 0 }, { y: 0, autoAlpha: 1 }, 0.9)
+    .to('.hero__scroll-cue', { autoAlpha: 1, duration: reduceMotion ? 0 : 0.5 }, 1.1)
+    .to('.hero__watermark', { autoAlpha: 1, duration: reduceMotion ? 0 : 0.6 }, 1.2);
+
+  // ── HERO PARALLAX (desktop only) ──
+  if (isDesktop && !reduceMotion) {
+    document.querySelectorAll('[data-parallax]').forEach(el => {
+      const speed = parseFloat(el.dataset.parallax);
+      gsap.to(el, {
+        y: () => window.innerHeight * speed,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.hero',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true
+        }
+      });
+    });
+  }
+
+  // ── SCROLL CUE PULSE ──
+  if (!reduceMotion) {
+    gsap.to('.hero__scroll-cue .line', {
+      scaleX: 1.6, duration: 0.8, repeat: -1, yoyo: true, ease: 'power1.inOut'
+    });
+  }
+
+  // ── BATCH REVEAL (all .reveal elements at once — efficient) ──
+  ScrollTrigger.batch('.reveal', {
+    onEnter: (batch) => {
+      gsap.fromTo(batch,
+        { y: reduceMotion ? 0 : 25, autoAlpha: 0 },
+        { y: 0, autoAlpha: 1, stagger: 0.08, duration: reduceMotion ? 0 : 0.6, ease: 'power2.out', overwrite: true }
+      );
+    },
+    start: 'top 88%'
+  });
+
+  // ── STICKER DIVIDERS ──
+  gsap.utils.toArray('.sticker-divider').forEach(el => {
+    gsap.fromTo(el,
+      { autoAlpha: 0 },
+      {
+        autoAlpha: 1,
+        duration: reduceMotion ? 0 : 0.5,
+        scrollTrigger: { trigger: el, start: 'top 92%', toggleActions: 'play none none none' }
+      }
+    );
+  });
+
+  // ── PRICE COUNTER ANIMATION ──
+  document.querySelectorAll('[data-counter]').forEach(el => {
+    const target = parseInt(el.dataset.counter);
+    const obj = { val: 0 };
+
+    ScrollTrigger.create({
+      trigger: el,
+      start: 'top 90%',
+      once: true,
+      onEnter: () => {
+        gsap.to(obj, {
+          val: target,
+          duration: reduceMotion ? 0 : 1.2,
+          ease: 'power2.out',
+          onUpdate: () => {
+            el.textContent = '$' + Math.round(obj.val).toLocaleString('es-CO');
+          }
+        });
+      }
+    });
+  });
+
+  // ── MAGNETIC TILT ON TIER CARDS (desktop) ──
+  if (isDesktop && !reduceMotion) {
+    document.querySelectorAll('.tier-card').forEach(card => {
+      const xTo = gsap.quickTo(card, 'x', { duration: 0.4, ease: 'power3' });
+      const yTo = gsap.quickTo(card, 'y', { duration: 0.4, ease: 'power3' });
+
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const cx = e.clientX - rect.left - rect.width / 2;
+        const cy = e.clientY - rect.top - rect.height / 2;
+        xTo(cx * 0.08);
+        yTo(cy * 0.08);
+      });
+
+      card.addEventListener('mouseleave', () => {
+        xTo(0);
+        yTo(0);
+      });
+    });
+  }
+
+  // ── SECTION LABEL LINE DRAW ──
+  if (!reduceMotion) {
+    gsap.utils.toArray('.section__label::before').length; // CSS pseudo, animate via parent
+    gsap.utils.toArray('.section__label').forEach(el => {
+      gsap.fromTo(el,
+        { '--line-w': '0px' },
+        {
+          '--line-w': '20px',
+          duration: 0.6,
+          scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' }
+        }
+      );
+    });
+  }
+
+}); // end matchMedia
+
+// ── CONFIGURADOR INTERACTIVO ──
+(function() {
+  const PRICES = {
+    base:    { 250: { piloto: 32500, base: 29500, volumen: 27500 },
+               454: { piloto: 48000, base: 44000, volumen: 41000 } },
+    premium: { 250: { piloto: 53000, base: 50000, volumen: 47500 },
+               454: { piloto: 82000, base: 77000, volumen: 73000 } }
+  };
+
+  const TIER_NAMES = { piloto: 'PILOTO', base: 'BASE', volumen: 'VOLUMEN' };
+  const LINE_NAMES = { base: 'Serie Base', premium: 'Origenes Premium' };
+  const FORMAT_NAMES = { 250: '250 g', 454: '454 g (1 lb)' };
+  const DELIVERY_NAMES = { 0: 'Recogida en planta', 20000: 'Area Metropolitana', 50000: 'Entrega El Retiro' };
+
+  // Replace with Salentino's actual WhatsApp number
+  const WA_NUMBER = '573045831010';
+
+  let state = { line: 'base', format: 250, qty: 12, delivery: 0 };
+
+  function getTier(kg) {
+    if (kg >= 30) return 'volumen';
+    if (kg >= 12) return 'base';
+    return 'piloto';
+  }
+
+  function fmt(n) {
+    return '$' + Math.round(n).toLocaleString('es-CO');
+  }
+
+  function update() {
+    const tier = getTier(state.qty);
+    const pricePerUnit = PRICES[state.line][state.format][tier];
+    const unitsPerKg = 1000 / state.format;
+    const units = Math.round(state.qty * unitsPerKg);
+    const subtotal = units * pricePerUnit;
+    const iva = subtotal * 0.05;
+    const total = subtotal + iva + state.delivery;
+
+    document.getElementById('cfg-qty-val').textContent = state.qty + ' kg';
+    document.getElementById('cfg-tier-badge').textContent = TIER_NAMES[tier];
+
+    document.getElementById('sum-line').textContent = LINE_NAMES[state.line];
+    document.getElementById('sum-format').textContent = FORMAT_NAMES[state.format];
+    document.getElementById('sum-qty').textContent = state.qty + ' kg';
+    document.getElementById('sum-units').textContent = units + ' bolsas';
+    document.getElementById('sum-tier').textContent = TIER_NAMES[tier];
+    document.getElementById('sum-price').textContent = fmt(pricePerUnit);
+    document.getElementById('sum-subtotal').textContent = fmt(subtotal);
+    document.getElementById('sum-iva').textContent = fmt(iva);
+    document.getElementById('sum-delivery').textContent = state.delivery === 0 ? '$0' : fmt(state.delivery);
+    document.getElementById('sum-total').textContent = fmt(total);
+
+    // Build WhatsApp message
+    const msg = [
+      '*Pedido Casa Forja — Salentino Maquila*',
+      '',
+      'Linea: ' + LINE_NAMES[state.line],
+      'Formato: ' + FORMAT_NAMES[state.format],
+      'Cantidad: ' + state.qty + ' kg (' + units + ' bolsas)',
+      'Nivel: ' + TIER_NAMES[tier],
+      'Precio/ud: ' + fmt(pricePerUnit) + ' (antes IVA)',
+      '',
+      'Subtotal: ' + fmt(subtotal),
+      'IVA 5%: ' + fmt(iva),
+      'Entrega: ' + DELIVERY_NAMES[state.delivery] + ' (' + fmt(state.delivery) + ')',
+      '*Total: ' + fmt(total) + '*',
+      '',
+      'Quedo atento para confirmar y coordinar la entrega de empaques.'
+    ].join('\n');
+
+    document.getElementById('btn-wa').href =
+      'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+  }
+
+  // Option buttons
+  function setupOptions(containerId, stateKey, parser) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    container.addEventListener('click', (e) => {
+      const btn = e.target.closest('.config-opt');
+      if (!btn) return;
+      container.querySelectorAll('.config-opt').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state[stateKey] = parser ? parser(btn.dataset.val) : btn.dataset.val;
+      update();
+    });
+  }
+
+  setupOptions('cfg-line', 'line');
+  setupOptions('cfg-format', 'format', Number);
+  setupOptions('cfg-delivery', 'delivery', Number);
+
+  // Slider
+  const slider = document.getElementById('cfg-qty');
+  if (slider) {
+    slider.addEventListener('input', () => {
+      state.qty = Number(slider.value);
+      update();
+    });
+  }
+
+  update();
+})();
+
+</script>
+</body>
+</html>
