@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Propuesta Maquila — Salentino Coffee Lab × Casa Forja</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap&font-display=swap');
 
   :root {
     --black: #0A0A0A;
@@ -930,6 +930,8 @@
 
   .config-opt:hover { background: #444; }
 
+  .config-opt:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+
   .config-opt.active {
     border-color: var(--orange);
     color: var(--white);
@@ -1068,6 +1070,7 @@
 
   .btn-wa:hover { background: #1fb855; transform: scale(1.02); }
   .btn-wa:active { transform: scale(0.98); }
+  .btn-wa:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
 
   .btn-wa svg { width: 20px; height: 20px; fill: var(--white); flex-shrink: 0; }
 
@@ -1145,14 +1148,14 @@
     </svg>
   </div>
 
-  <img src="assets/logo-blanco.png" alt="Salentino" class="hero__logo">
+  <img src="assets/logo-blanco.png" alt="Salentino" class="hero__logo" loading="lazy">
 
   <div class="hero__sticker">
     <strong>SLTNO</strong> ® COFFEE ROASTERS LAB<br>
     TEST:01:FC:2027* &nbsp; MDE.COL<br>
     EVERY VARIABLE MATTERS &nbsp; <span style="font-size:1rem;color:var(--orange);vertical-align:middle;">↗</span>
   </div>
-  <img src="assets/palmera.png" alt="" class="hero__palmera">
+  <img src="assets/palmera.png" alt="" class="hero__palmera" loading="lazy">
 
   <span class="hero__watermark">EVERY VARIABLE MATTERS &middot; SALENTINO.CO</span>
 
@@ -1633,7 +1636,7 @@
 <footer class="footer">
   <div class="footer__inner">
     <div class="footer__left">
-      <img src="assets/logo-blanco.png" alt="Salentino">
+      <img src="assets/logo-blanco.png" alt="Salentino" loading="lazy">
       <p class="footer__tagline">Cada variable importa.</p>
       <p class="footer__info">
         Salentino Coffee Lab — Envigado, Antioquia<br>
@@ -1641,7 +1644,7 @@
       </p>
     </div>
     <div class="footer__right">
-      <img src="assets/palmera.png" alt="" style="height:24px;opacity:0.3;filter:brightness(0) invert(1);margin-bottom:0.5rem;display:block;margin-left:auto;"><br>
+      <img src="assets/palmera.png" alt="" loading="lazy" style="height:24px;opacity:0.3;filter:brightness(0) invert(1);margin-bottom:0.5rem;display:block;margin-left:auto;"><br>
       SLTNO ® Coffee Roasters Lab<br>
       Test:01:FC:2027* &nbsp; MDE.COL<br>
       Every Variable Matters &nbsp; ↗
