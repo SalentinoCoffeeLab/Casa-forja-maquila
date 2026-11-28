@@ -88,10 +88,12 @@ main{min-width:0}
 
 /* ---------- componentes ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:999px;background:var(--accent);color:#000;border:2px solid var(--accent);font-family:var(--mono);font-weight:700;font-size:14.5px;text-transform:uppercase;letter-spacing:.04em;text-decoration:none;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.textlink{font-family:var(--mono);font-size:14.5px;font-weight:700;text-transform:uppercase;cursor:pointer;transition:color .2s ease}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
 .btn:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(234,110,36,.35)}
 .btn:active{transform:translateY(0) scale(.97)}
-.textlink{font-family:var(--mono);font-size:14.5px;font-weight:700;text-transform:uppercase;cursor:pointer;transition:color .2s ease}
 .textlink:hover{color:var(--accent)}
+}
 
 .big{font-family:var(--mono);font-weight:700;font-size:clamp(40px,6vw,64px);line-height:1;letter-spacing:-.02em;margin-top:18px}
 .big + .cap{font-size:16px;margin-top:8px}
@@ -158,18 +160,20 @@ td.key{font-weight:700}
 
 /* segmentado */
 .seg{display:flex;flex-wrap:wrap;gap:8px}
-.seg button{min-height:44px;font-family:var(--mono);font-size:14px;font-weight:700;text-transform:uppercase;padding:9px 16px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:transform .15s ease,background .15s ease,color .15s ease,border-color .15s ease}
-.seg button:hover{transform:scale(1.05);border-color:var(--accent)}
-.seg button:active{transform:scale(.95)}
+.seg button{min-height:44px;font-family:var(--mono);font-size:14px;font-weight:700;text-transform:uppercase;padding:9px 16px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:background .15s ease,color .15s ease,border-color .15s ease}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--page)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+.seg button:hover{border-color:var(--accent)}
+}
 
 /* configurador */
 .field{margin-bottom:20px;display:block}
 .field > span{display:block;font-family:var(--mono);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
 .qty{display:flex;align-items:center;gap:10px}
-.qty button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--ink);font:700 20px var(--mono);cursor:pointer;transition:transform .15s ease,background .15s ease,border-color .15s ease}
-.qty button:hover{transform:scale(1.1);border-color:var(--accent);background:var(--hl)}
-.qty button:active{transform:scale(.9)}
+.qty button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--ink);font:700 20px var(--mono);cursor:pointer;transition:background .15s ease,border-color .15s ease}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+.qty button:hover{border-color:var(--accent);background:var(--hl)}
+}
 .qty input{width:110px;height:44px;text-align:center;font:700 20px var(--mono);border:2px solid var(--line);border-radius:10px;background:var(--label);color:var(--ink)}
 .assume .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 20px;padding-top:4px}
 .assume input{width:100%;height:44px;padding:0 12px;font:700 17px var(--mono);border:1.5px solid var(--ink-soft);border-radius:10px;background:var(--label);color:var(--ink)}
@@ -248,7 +252,6 @@ footer .meta{flex-direction:column;gap:2px}
 <nav class="toc" aria-label="Secciones de la propuesta">
   <span class="wm" role="img" aria-label="Salentino"></span>
   <ol>
-    <li><a href="#negocio">Su margen</a></li>
     <li><a href="#estandar">Calidad</a></li>
     <li><a href="#tarifas">Precios</a></li>
     <li><a href="#condiciones">Condiciones</a></li>
@@ -268,53 +271,17 @@ footer .meta{flex-direction:column;gap:2px}
   <div class="bar"><span class="dot"></span><span>Propuesta de marca blanca</span><span class="grow">Every variable matters</span></div>
   <h1>El último sabor en la mesa debe llevar su firma.</h1>
   <div class="summary" role="list" aria-label="Resumen de la propuesta">
-    <div role="listitem"><b class="n">$32.500</b><span>bolsa de 250 g en el piloto</span></div>
+    <div role="listitem"><b class="n">$32.500</b><span>bolsa de 250 g, primer pedido</span></div>
     <div role="listitem"><b class="n">5–7 días</b><span>para el primer lote</span></div>
     <div role="listitem"><b class="n">$0</b><span>costo de desarrollo</span></div>
     <div role="listitem"><b class="n" id="sumMargin">$0</b><span>su margen por bolsa</span></div>
   </div>
   <div class="actions">
-    <a class="btn wa-cata" href="#" target="_blank" rel="noopener">Agendar la cata</a>
-    <a class="textlink" href="#pedido">Calcular mi pedido</a>
+    <a class="btn" href="#pedido">Armar mi pedido</a>
   </div>
   <p class="fromto">Para Casa Forja, El Retiro · De Salentino Coffee Lab, Envigado · Precios antes de IVA · Vigencia: hasta el 31 de diciembre de 2026</p>
 </header>
 
-<!-- CONTEXTO -->
-<section class="sec" aria-labelledby="t-contexto">
-  <h2 class="sec-title" id="t-contexto">El riesgo está en el cuarto lote</h2>
-  <p class="lede">El primer lote siempre sale bien. Después el tueste cambia, la molienda se descalibra y el café se sella sin reposo. El cliente no culpa al tostador: culpa a la marca del empaque.</p>
-</section>
-
-<!-- NEGOCIO -->
-<section class="sec" id="negocio" aria-labelledby="t-negocio">
-  <h2 class="sec-title" id="t-negocio">Lo que gana Casa Forja</h2>
-  <div class="split">
-    <div>
-      <div class="big" id="bigMargin">$0</div>
-      <p class="cap">de margen bruto al mes vendiendo <span class="n">48</span> bolsas de 250 g.</p>
-      <p>Sin maquinaria, sin personal de planta y sin costo de desarrollo.</p>
-      <div class="callout"><b>¿Por qué ahora?</b> Un piloto confirmado esta semana llega a la estantería antes de las fiestas.</div>
-      <div class="actions"><a class="btn wa-cata" href="#" target="_blank" rel="noopener">Agendar la cata</a></div>
-    </div>
-    <div>
-      <div class="tscroll">
-        <table class="rt">
-          <thead><tr><th class="l">Bolsas al mes</th><th>Nivel</th><th>Margen por bolsa</th><th class="hl">Margen del mes</th></tr></thead>
-          <tbody id="bcBody"></tbody>
-        </table>
-      </div>
-      <p class="tnote small" id="bcNote"></p>
-      <details class="more assume">
-        <summary>Ajustar supuestos</summary>
-        <div class="grid">
-          <label class="field"><span>Precio de venta de 250 g, IVA incluido</span><input id="bcRetail" type="number" inputmode="numeric" min="0" step="500"></label>
-          <label class="field"><span>Costo de bolsa y etiqueta</span><input class="packIn" type="number" inputmode="numeric" min="0" step="100"></label>
-        </div>
-      </details>
-    </div>
-  </div>
-</section>
 
 <!-- ESTÁNDAR -->
 <section class="sec" id="estandar" aria-labelledby="t-estandar">
@@ -337,7 +304,7 @@ footer .meta{flex-direction:column;gap:2px}
             <div role="listitem"><b>Roast</b><span>Curva replicable</span></div>
             <div role="listitem"><b>Refine</b><span>Auditoría antes del despacho</span></div>
           </div>
-          <p>Controlamos temperatura de carga, rate of rise, tiempo de desarrollo y color final. Cada molienda lleva su propio sticker. El color objetivo se fija con Casa Forja en la cata inicial. El perfil de Casa Forja está validado en ambas máquinas: mismo color Agtron y misma taza antes de liberar.</p>
+          <p>Controlamos temperatura de carga, rate of rise, tiempo de desarrollo y color final. Cada molienda lleva su propio sticker. Su línea arranca con nuestro perfil estándar validado. Si quiere una curva propia, la desarrollamos aparte. El perfil de Casa Forja está validado en ambas máquinas: mismo color Agtron y misma taza antes de liberar.</p>
         </div>
       </details>
     </div>
@@ -366,7 +333,7 @@ footer .meta{flex-direction:column;gap:2px}
   <h2 class="sec-title" id="t-tarifas">Su precio por bolsa</h2>
   <div class="split">
     <div>
-      <p class="lede">El nivel depende de los kilos netos de cada pedido. Empieza en Piloto.</p>
+      <p class="lede">El nivel depende de los kilos netos de cada pedido. Su primer pedido puede ser desde 6 kg.</p>
       <div class="seg" data-key="ptab" style="margin-top:18px" role="group" aria-label="Línea de café">
         <button type="button" data-v="base" aria-pressed="true">Serie Base</button>
         <button type="button" data-v="premium" aria-pressed="false">Orígenes Premium</button>
@@ -377,14 +344,14 @@ footer .meta{flex-direction:column;gap:2px}
     <div>
       <div class="tscroll">
         <table class="rt">
-          <thead><tr><th class="l">Formato</th><th class="hl">Piloto<small>6–11 kg</small></th><th>Base<small>12–29 kg</small></th><th>Volumen<small>30+ kg</small></th></tr></thead>
+          <thead><tr><th class="l">Formato</th><th class="hl">Inicial<small>6–11 kg</small></th><th>Base<small>12–29 kg</small></th><th>Volumen<small>30+ kg</small></th></tr></thead>
           <tbody data-line="base">
-            <tr><td class="l head">Bolsa de 250 g</td><td class="num hl" data-label="Piloto · 6–11 kg">$32.500</td><td class="num" data-label="Base · 12–29 kg">$29.500</td><td class="num" data-label="Volumen · 30+ kg">$27.500</td></tr>
-            <tr><td class="l head">Bolsa de 454 g</td><td class="num hl" data-label="Piloto · 6–11 kg">$48.000</td><td class="num" data-label="Base · 12–29 kg">$44.000</td><td class="num" data-label="Volumen · 30+ kg">$41.000</td></tr>
+            <tr><td class="l head">Bolsa de 250 g</td><td class="num hl" data-label="Inicial · 6–11 kg">$32.500</td><td class="num" data-label="Base · 12–29 kg">$29.500</td><td class="num" data-label="Volumen · 30+ kg">$27.500</td></tr>
+            <tr><td class="l head">Bolsa de 454 g</td><td class="num hl" data-label="Inicial · 6–11 kg">$48.000</td><td class="num" data-label="Base · 12–29 kg">$44.000</td><td class="num" data-label="Volumen · 30+ kg">$41.000</td></tr>
           </tbody>
           <tbody data-line="premium" hidden>
-            <tr><td class="l head">Bolsa de 250 g</td><td class="num hl" data-label="Piloto · 6–11 kg">$53.000</td><td class="num" data-label="Base · 12–29 kg">$50.000</td><td class="num" data-label="Volumen · 30+ kg">$47.500</td></tr>
-            <tr><td class="l head">Bolsa de 454 g</td><td class="num hl" data-label="Piloto · 6–11 kg">$82.000</td><td class="num" data-label="Base · 12–29 kg">$77.000</td><td class="num" data-label="Volumen · 30+ kg">$73.000</td></tr>
+            <tr><td class="l head">Bolsa de 250 g</td><td class="num hl" data-label="Inicial · 6–11 kg">$53.000</td><td class="num" data-label="Base · 12–29 kg">$50.000</td><td class="num" data-label="Volumen · 30+ kg">$47.500</td></tr>
+            <tr><td class="l head">Bolsa de 454 g</td><td class="num hl" data-label="Inicial · 6–11 kg">$82.000</td><td class="num" data-label="Base · 12–29 kg">$77.000</td><td class="num" data-label="Volumen · 30+ kg">$73.000</td></tr>
           </tbody>
         </table>
       </div>
@@ -455,7 +422,7 @@ footer .meta{flex-direction:column;gap:2px}
           <button type="button" data-v="250" aria-pressed="true">250 g</button>
           <button type="button" data-v="454" aria-pressed="false">454 g</button>
         </div></div>
-      <div class="field"><span>Kilos de café tostado <em class="tier" id="tierTag" style="font-style:normal">Piloto</em></span>
+      <div class="field"><span>Kilos de café tostado <em class="tier" id="tierTag" style="font-style:normal">Inicial</em></span>
         <div class="qty">
           <button type="button" id="minus" aria-label="Restar 1 kg">−</button>
           <input id="kg" type="number" inputmode="numeric" min="1" max="500" value="6" aria-label="Kilos">
@@ -502,14 +469,14 @@ footer .meta{flex-direction:column;gap:2px}
 
 <!-- CIERRE -->
 <section class="label inv" aria-labelledby="t-next">
-  <h2 class="sec-title" id="t-next">Siguiente paso: la cata</h2>
+  <h2 class="sec-title" id="t-next">Siguiente paso: su primer pedido</h2>
   <ol class="next">
-    <li><h3>Cata</h3><p>Tres perfiles en Casa Forja.</p></li>
     <li><h3>Pedido</h3><p>Bolsas, formatos y moliendas.</p></li>
     <li><h3>Empaques</h3><p>Bolsas y etiquetas en Envigado.</p></li>
     <li><h3>Anticipo</h3><p>50% y RUT para la factura.</p></li>
+    <li><h3>Entrega</h3><p>Lote listo en 5 a 7 días hábiles.</p></li>
   </ol>
-  <div class="actions" style="margin-top:24px"><a class="btn wa-cata" href="#" target="_blank" rel="noopener">Agendar la cata</a></div>
+  <div class="actions" style="margin-top:24px"><a class="btn" id="waOrderClose" href="#" target="_blank" rel="noopener">Confirmar pedido por WhatsApp</a></div>
 </section>
 
 <footer>
@@ -526,7 +493,7 @@ footer .meta{flex-direction:column;gap:2px}
 
 <nav class="dock" aria-label="Acceso rápido">
   <a class="sum" href="#pedido">Su pedido<b id="dockTot">$0</b></a>
-  <a class="btn wa-cata" href="#" target="_blank" rel="noopener">Agendar la cata</a>
+  <a class="btn" href="#pedido">Hacer pedido</a>
 </nav>
 
 <script>
@@ -546,7 +513,7 @@ footer .meta{flex-direction:column;gap:2px}
     base:"Caturra y Castillo lavado de Finca La Divisa, Salento, a 1.850 msnm.",
     premium:"Pink Bourbon, Sidra, Tabi y otros orígenes de Colombia. Geisha y microlotes de subasta se cotizan aparte."
   };
-  var TIERS = ["Piloto","Base","Volumen"];
+  var TIERS = ["Inicial","Base","Volumen"];
   var IVA = 0.05, MOQ_FEE = 250000;
   var A = { pack:3000, retail:{ base:{"250":55000,"454":90000}, premium:{"250":85000,"454":135000} } };
 
@@ -558,19 +525,11 @@ footer .meta{flex-direction:column;gap:2px}
   var marginPerBag = function(line, f, tier){ return A.retail[line][f] / (1 + IVA) - PRICES[line][f][tier] - A.pack; };
 
   var state = {line:"base", fmt:"250", ship:0};
-  var bcRetail = $("bcRetail"), retailEl = $("retail"), kgEl = $("kg"), packIns = document.querySelectorAll(".packIn");
+  var orderTouched = false;
+  var retailEl = $("retail"), kgEl = $("kg"), packIns = document.querySelectorAll(".packIn");
 
   function renderTop(){
     $("sumMargin").textContent = fmt(marginPerBag("base","250",0));
-    $("bigMargin").textContent = fmt(marginPerBag("base","250",1) * 48);
-    var rows = [[24,"24 · 6 kg"],[48,"48 · 12 kg"],[100,"100 · 25 kg"],[200,"200 · 50 kg"]];
-    $("bcBody").innerHTML = rows.map(function(r){
-      var t = tierOf(r[0] * 0.25), m = marginPerBag("base","250",t);
-      return "<tr><td class='l head'>" + r[1] + "</td><td data-label='Nivel'>" + TIERS[t] + "</td>" +
-        "<td class='num' data-label='Margen por bolsa'>" + fmt(m) + "</td>" +
-        "<td class='key hl' data-label='Margen del mes'>" + fmt(m * r[0]) + "</td></tr>";
-    }).join("");
-    $("bcNote").textContent = "Serie Base 250 g, vendida a " + fmt(A.retail.base["250"]) + " con IVA y " + fmt(A.pack) + " de empaque por bolsa.";
   }
 
   function renderOrder(){
@@ -599,20 +558,20 @@ footer .meta{flex-direction:column;gap:2px}
     notes.push("Margen con venta de " + fmt(A.retail[state.line][state.fmt]) + " y empaque de " + fmt(A.pack) + ".");
     $("rNote").textContent = notes.join(" ");
     var shipTxt = state.ship === 0 ? "Recogida en planta" : (state.ship === 20000 ? "Área Metropolitana" : "El Retiro");
-    $("waOrder").href = wa("Hola Salentino, quiero confirmar un pedido para Casa Forja:\nLínea: " + NAMES[state.line] +
+    var waLink = wa("Hola Salentino, quiero confirmar un pedido para Casa Forja:\nLínea: " + NAMES[state.line] +
       "\nFormato: " + g + " g\nBolsas: " + units + " (" + effKg + " kg)\nNivel: " + TIERS[t] +
       "\nPrecio por bolsa: " + fmt(unit) + " + IVA\nEntrega: " + shipTxt + "\nTotal a pagar: " + fmt(total) + "\nAnticipo 50%: " + fmt(dep));
+    $("waOrder").href = waLink;
+    if($("waOrderClose")) $("waOrderClose").href = waLink;
   }
 
   function syncInputs(src){
-    if(src !== bcRetail) bcRetail.value = A.retail.base["250"];
     if(src !== retailEl) retailEl.value = A.retail[state.line][state.fmt];
     packIns.forEach(function(el){ if(el !== src) el.value = A.pack; });
     $("retailLbl").textContent = "Precio de venta de " + NAMES[state.line] + " " + state.fmt + " g, IVA incluido";
   }
   function renderAll(src){ syncInputs(src); renderTop(); renderOrder(); }
 
-  bcRetail.addEventListener("input", function(){ A.retail.base["250"] = val(bcRetail, 0); renderAll(bcRetail); });
   retailEl.addEventListener("input", function(){ A.retail[state.line][state.fmt] = val(retailEl, 0); renderAll(retailEl); });
   packIns.forEach(function(el){ el.addEventListener("input", function(){ A.pack = val(el, 0); renderAll(el); }); });
 
@@ -627,15 +586,14 @@ footer .meta{flex-direction:column;gap:2px}
         return;
       }
       state[k] = k === "ship" ? +v : v;
+      orderTouched = true;
       renderAll();
     });
   });
-  $("minus").addEventListener("click", function(){ kgEl.value = Math.max(1, val(kgEl,6) - 1); renderOrder(); });
-  $("plus").addEventListener("click", function(){ kgEl.value = Math.min(500, val(kgEl,6) + 1); renderOrder(); });
-  kgEl.addEventListener("input", renderOrder);
+  $("minus").addEventListener("click", function(){ orderTouched = true; kgEl.value = Math.max(1, val(kgEl,6) - 1); renderOrder(); });
+  $("plus").addEventListener("click", function(){ orderTouched = true; kgEl.value = Math.min(500, val(kgEl,6) + 1); renderOrder(); });
+  kgEl.addEventListener("input", function(){ orderTouched = true; renderOrder(); });
 
-  var cata = wa("Hola Salentino, queremos agendar la cata de perfiles para la línea de café Casa Forja.");
-  document.querySelectorAll(".wa-cata").forEach(function(a){ a.href = cata; });
 
   // índice: marca la sección visible
   var links = {};
