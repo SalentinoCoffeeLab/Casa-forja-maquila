@@ -78,11 +78,7 @@ main{min-width:0}
 .bar .dot{width:18px;height:18px;border-radius:50%;flex:none;background:var(--accent)}
 .bar .grow{flex:1;text-align:right;white-space:nowrap}
 .hero h1{font-size:clamp(28px,3.6vw,42px);line-height:1.08;max-width:20ch;margin-top:24px}
-.summary{display:grid;grid-template-columns:repeat(4,1fr);margin-top:26px;border:2px solid var(--inv-line);border-radius:14px;overflow:hidden}
-.summary div{padding:16px 18px;border-right:2px solid var(--inv-line)}
-.summary div:last-child{border-right:0;background:var(--accent);color:#000}
-.summary b{display:block;font-family:var(--mono);font-size:clamp(22px,2.6vw,30px);line-height:1.1}
-.summary span{display:block;font-size:15px;margin-top:6px;line-height:1.3}
+
 .actions{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:22px}
 .fromto{margin-top:22px;font-size:15px;opacity:.85}
 
@@ -209,9 +205,6 @@ footer .meta{flex-direction:column;gap:2px}
   .shell{padding-top:16px}
   .label{padding:24px 20px}
   .bar .grow{display:none}
-  .summary{grid-template-columns:1fr 1fr}
-  .summary div:nth-child(2){border-right:0}
-  .summary div:nth-child(-n+2){border-bottom:2px solid var(--inv-line)}
   .sec{padding:24px 0 40px}
   /* tarjetas deslizables */
   .cards.c2,.cards.c4{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 20px 6px;margin:0 -20px;scroll-padding:0 20px;scrollbar-width:none}
@@ -270,12 +263,7 @@ footer .meta{flex-direction:column;gap:2px}
   </div>
   <div class="bar"><span class="dot"></span><span>Propuesta de marca blanca</span><span class="grow">Every variable matters</span></div>
   <h1>El último sabor en la mesa debe llevar su firma.</h1>
-  <div class="summary" role="list" aria-label="Resumen de la propuesta">
-    <div role="listitem"><b class="n">$32.500</b><span>bolsa de 250 g, primer pedido</span></div>
-    <div role="listitem"><b class="n">5–7 días</b><span>para el primer lote</span></div>
-    <div role="listitem"><b class="n">$0</b><span>costo de desarrollo</span></div>
-    <div role="listitem"><b class="n" id="sumMargin">$0</b><span>su margen por bolsa</span></div>
-  </div>
+
   <div class="actions">
     <a class="btn" href="#pedido">Armar mi pedido</a>
   </div>
@@ -528,9 +516,6 @@ footer .meta{flex-direction:column;gap:2px}
   var orderTouched = false;
   var retailEl = $("retail"), kgEl = $("kg"), packIns = document.querySelectorAll(".packIn");
 
-  function renderTop(){
-    $("sumMargin").textContent = fmt(marginPerBag("base","250",0));
-  }
 
   function renderOrder(){
     var kg = Math.max(1, Math.min(500, val(kgEl, 6)));
@@ -570,7 +555,7 @@ footer .meta{flex-direction:column;gap:2px}
     packIns.forEach(function(el){ if(el !== src) el.value = A.pack; });
     $("retailLbl").textContent = "Precio de venta de " + NAMES[state.line] + " " + state.fmt + " g, IVA incluido";
   }
-  function renderAll(src){ syncInputs(src); renderTop(); renderOrder(); }
+  function renderAll(src){ syncInputs(src); renderOrder(); }
 
   retailEl.addEventListener("input", function(){ A.retail[state.line][state.fmt] = val(retailEl, 0); renderAll(retailEl); });
   packIns.forEach(function(el){ el.addEventListener("input", function(){ A.pack = val(el, 0); renderAll(el); }); });
