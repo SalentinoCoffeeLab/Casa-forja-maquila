@@ -146,6 +146,7 @@ td.hl{background:var(--hl);font-weight:700}
 tbody tr:last-child td{border-bottom:0}
 td.num,td.key{font-family:var(--mono);font-variant-numeric:tabular-nums}
 td.key{font-weight:700}
+.bag-range{display:block;font-family:var(--sans);font-size:13.5px;font-weight:400;color:var(--ink-soft);margin-top:2px}
 .tnote{margin-top:10px;font-size:15px}
 
 /* condiciones */
@@ -321,29 +322,30 @@ footer .meta{flex-direction:column;gap:2px}
   <h2 class="sec-title" id="t-tarifas">Su precio por bolsa</h2>
   <div class="split">
     <div>
-      <p class="lede">El nivel depende de los kilos netos de cada pedido. Su primer pedido puede ser desde 6 kg.</p>
+      <p class="lede">Entre más bolsas pida, menos paga por cada una.</p>
       <div class="seg" data-key="ptab" style="margin-top:18px" role="group" aria-label="Línea de café">
         <button type="button" data-v="base" aria-pressed="true">Serie Base</button>
         <button type="button" data-v="premium" aria-pressed="false">Orígenes Premium</button>
       </div>
       <p class="tnote" id="lineNote">Caturra y Castillo lavado de Finca La Divisa, Salento, a 1.850 msnm.</p>
-      <p class="tnote">Incluye café, tueste, molienda, sellado, dos stickers y embalaje. Casa Forja aporta bolsas con válvula y etiquetas, más un <span class="n">3%</span> de reposición. ¿Sin empaque propio? Ofrecemos un kit de arranque: <span class="pending">cotización aparte</span>.</p>
+      <p class="tnote">Incluye café, tueste, molienda, sellado, dos stickers y embalaje. Usted envía las bolsas con válvula y las etiquetas, más un <span class="n">3%</span> extra por si alguna se daña al sellar. ¿Sin empaque propio? Ofrecemos un kit de arranque: <span class="pending">cotización aparte</span>.</p>
     </div>
     <div>
+      <p class="tnote small" style="margin-bottom:8px">Precio por bolsa, antes de IVA (5%).</p>
       <div class="tscroll">
         <table class="rt">
-          <thead><tr><th class="l">Formato</th><th class="hl">Inicial<small>6–11 kg</small></th><th>Base<small>12–29 kg</small></th><th>Volumen<small>30+ kg</small></th></tr></thead>
+          <thead><tr><th class="l">Formato</th><th class="hl">Inicial<small>desde 6 kg</small></th><th>Estándar<small>desde 12 kg</small></th><th>Volumen<small>desde 30 kg</small></th></tr></thead>
           <tbody data-line="base">
-            <tr><td class="l head">Bolsa de 250 g</td><td class="num hl" data-label="Inicial · 6–11 kg">$32.500</td><td class="num" data-label="Base · 12–29 kg">$29.500</td><td class="num" data-label="Volumen · 30+ kg">$27.500</td></tr>
-            <tr><td class="l head">Bolsa de 454 g</td><td class="num hl" data-label="Inicial · 6–11 kg">$48.000</td><td class="num" data-label="Base · 12–29 kg">$44.000</td><td class="num" data-label="Volumen · 30+ kg">$41.000</td></tr>
+            <tr><td class="l head">Bolsa de 250 g</td><td class="num hl" data-label="Inicial · desde 6 kg">$32.500<small class="bag-range">24 a 47 bolsas</small></td><td class="num" data-label="Estándar · desde 12 kg">$29.500<small class="bag-range">48 a 119 bolsas</small></td><td class="num" data-label="Volumen · desde 30 kg">$27.500<small class="bag-range">120 bolsas o más</small></td></tr>
+            <tr><td class="l head">Bolsa de 454 g</td><td class="num hl" data-label="Inicial · desde 6 kg">$48.000<small class="bag-range">14 a 26 bolsas</small></td><td class="num" data-label="Estándar · desde 12 kg">$44.000<small class="bag-range">27 a 66 bolsas</small></td><td class="num" data-label="Volumen · desde 30 kg">$41.000<small class="bag-range">67 bolsas o más</small></td></tr>
           </tbody>
           <tbody data-line="premium" hidden>
-            <tr><td class="l head">Bolsa de 250 g</td><td class="num hl" data-label="Inicial · 6–11 kg">$53.000</td><td class="num" data-label="Base · 12–29 kg">$50.000</td><td class="num" data-label="Volumen · 30+ kg">$47.500</td></tr>
-            <tr><td class="l head">Bolsa de 454 g</td><td class="num hl" data-label="Inicial · 6–11 kg">$82.000</td><td class="num" data-label="Base · 12–29 kg">$77.000</td><td class="num" data-label="Volumen · 30+ kg">$73.000</td></tr>
+            <tr><td class="l head">Bolsa de 250 g</td><td class="num hl" data-label="Inicial · desde 6 kg">$53.000<small class="bag-range">24 a 47 bolsas</small></td><td class="num" data-label="Estándar · desde 12 kg">$50.000<small class="bag-range">48 a 119 bolsas</small></td><td class="num" data-label="Volumen · desde 30 kg">$47.500<small class="bag-range">120 bolsas o más</small></td></tr>
+            <tr><td class="l head">Bolsa de 454 g</td><td class="num hl" data-label="Inicial · desde 6 kg">$82.000<small class="bag-range">14 a 26 bolsas</small></td><td class="num" data-label="Estándar · desde 12 kg">$77.000<small class="bag-range">27 a 66 bolsas</small></td><td class="num" data-label="Volumen · desde 30 kg">$73.000<small class="bag-range">67 bolsas o más</small></td></tr>
           </tbody>
         </table>
       </div>
-      <p class="tnote small">Precio por bolsa, antes de IVA (5%).</p>
+      <p class="tnote small">Puede combinar formatos: el nivel se calcula con el total de kilos del pedido.</p>
     </div>
   </div>
 
@@ -502,7 +504,7 @@ footer .meta{flex-direction:column;gap:2px}
     base:"Caturra y Castillo lavado de Finca La Divisa, Salento, a 1.850 msnm.",
     premium:"Pink Bourbon, Sidra, Tabi y otros orígenes de Colombia. Geisha y microlotes de subasta se cotizan aparte."
   };
-  var TIERS = ["Inicial","Base","Volumen"];
+  var TIERS = ["Inicial","Estándar","Volumen"];
   var IVA = 0.05, MOQ_FEE = 250000;
   var A = { pack:3000, retail:{ base:{"250":55000,"454":90000}, premium:{"250":85000,"454":135000} } };
 
