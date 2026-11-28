@@ -446,7 +446,6 @@ footer .meta{flex-direction:column;gap:2px}
       <div class="row"><span><span id="rUnits"></span> bolsas · nivel <span id="rTier"></span></span><span id="rUnit"></span></div>
       <div class="row"><span>Total a pagar</span><span class="tot" id="rTot"></span></div>
       <div class="row"><span>Anticipo 50%</span><span class="dep" id="rDep"></span></div>
-      <div class="row"><span>Su margen del pedido</span><span id="rMarginTot" style="font-weight:700"></span></div>
       <details class="more">
         <summary>Ver desglose</summary>
         <div class="lines">
@@ -457,7 +456,6 @@ footer .meta{flex-direction:column;gap:2px}
           <div class="row"><span>Recargo menor a 6 kg</span><span id="rMoq"></span></div>
           <div class="row"><span>IVA servicios</span><span id="rSvcIva"></span></div>
           <div class="row"><span>Saldo antes del despacho</span><span id="rBal"></span></div>
-          <div class="row"><span>Margen por bolsa</span><span id="rMargin"></span></div>
         </div>
         <p id="rNote" class="small"></p>
       </details>
@@ -514,14 +512,13 @@ footer .meta{flex-direction:column;gap:2px}
   };
   var TIERS = ["Inicial","Estándar","Volumen"];
   var IVA = 0.05, MOQ_FEE = 250000;
-  var A = { pack:3000, retail:{ base:{"250":55000,"454":90000}, premium:{"250":85000,"454":135000} } };
+
 
   var $ = function(id){ return document.getElementById(id); };
   var fmt = function(n){ return "$" + Math.round(n).toLocaleString("es-CO"); };
   var tierOf = function(kg){ return kg >= 30 ? 2 : (kg >= 12 ? 1 : 0); };
   var val = function(el, d){ var v = parseFloat(el.value); return isFinite(v) && v >= 0 ? v : d; };
   var wa = function(t){ return (WHATSAPP_NUMBER ? "https://wa.me/" + WHATSAPP_NUMBER : "https://wa.me/") + "?text=" + encodeURIComponent(t); };
-  var marginPerBag = function(line, f, tier){ return A.retail[line][f] / (1 + IVA) - PRICES[line][f][tier] - A.pack; };
 
   var state = {line:"base", fmt:"250", ship:0};
   var orderTouched = false;
@@ -534,7 +531,7 @@ footer .meta{flex-direction:column;gap:2px}
     var t = tierOf(effKg), unit = PRICES[state.line][state.fmt][t];
     var sub = units * unit, iva = sub * IVA, moq = effKg < 6 ? MOQ_FEE : 0;
     var svc = state.ship + moq, svcIva = svc * SERVICE_IVA;
-    var total = sub + iva + svc + svcIva, dep = total / 2, m = marginPerBag(state.line, state.fmt, t);
+    var total = sub + iva + svc + svcIva, dep = total / 2;
 
     $("tierTag").textContent = TIERS[t];
     var b250 = Math.floor(kg * 1000 / 250), b454 = Math.floor(kg * 1000 / 454);
@@ -543,17 +540,15 @@ footer .meta{flex-direction:column;gap:2px}
     $("rUnit").textContent = fmt(unit) + " c/u";
     $("rTot").textContent = fmt(total); $("dockTot").textContent = fmt(total);
     $("rDep").textContent = fmt(dep);
-    $("rMarginTot").textContent = fmt(m * units);
+
     $("rKg").textContent = effKg.toLocaleString("es-CO",{maximumFractionDigits:3}) + " kg";
     $("rSub").textContent = fmt(sub); $("rIva").textContent = fmt(iva);
     $("rShip").textContent = state.ship ? fmt(state.ship) : "Sin costo";
     $("rMoq").textContent = moq ? fmt(moq) : "No aplica"; $("rMoq").className = moq ? "warn" : "";
     $("rSvcIva").textContent = fmt(svcIva);
     $("rBal").textContent = fmt(total - dep);
-    $("rMargin").textContent = fmt(m);
     var notes = [];
     if(effKg < kg) notes.push("Ajustado a bolsas completas: " + units + " × " + g + " g.");
-    notes.push("Margen con venta de " + fmt(A.retail[state.line][state.fmt]) + " y empaque de " + fmt(A.pack) + ".");
     $("rNote").textContent = notes.join(" ");
     var shipTxt = state.ship === 0 ? "Recojo en lab (gratis)" : (state.ship === 20000 ? "Envío Área Metropolitana" : "Envío a El Retiro");
     var waLink = wa("Hola Salentino, quiero confirmar un pedido para Casa Forja:\nLínea: " + NAMES[state.line] +
