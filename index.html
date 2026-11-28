@@ -172,11 +172,19 @@ td.key{font-weight:700}
 .qty button:hover{border-color:var(--accent);background:var(--hl)}
 }
 .qty input{width:110px;height:44px;text-align:center;font:700 20px var(--mono);border:2px solid var(--line);border-radius:10px;background:var(--label);color:var(--ink)}
-.assume .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 20px;padding-top:4px}
-.assume input{width:100%;height:44px;padding:0 12px;font:700 17px var(--mono);border:1.5px solid var(--ink-soft);border-radius:10px;background:var(--label);color:var(--ink)}
-.assume .field > span{font-weight:400;text-transform:none;font-family:var(--sans);font-size:15px;letter-spacing:0}
+
 .tier{display:inline-block;margin-left:10px;font-family:var(--mono);font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--accent);color:#000;vertical-align:middle;text-transform:uppercase}
-.receipt{border-radius:14px;padding:22px;font-family:var(--mono);font-size:14.5px}
+
+/* liquid glass panels */
+.glass{background:rgba(255,255,255,.06);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:28px 24px;box-shadow:0 2px 24px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.1)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .glass{background:rgba(255,255,255,.55);border-color:rgba(0,0,0,.08);box-shadow:0 2px 24px rgba(0,0,0,.06),inset 0 1px 0 rgba(255,255,255,.6)}}
+:root[data-theme="light"] .glass{background:rgba(255,255,255,.55);border-color:rgba(0,0,0,.08);box-shadow:0 2px 24px rgba(0,0,0,.06),inset 0 1px 0 rgba(255,255,255,.6)}
+#pedido{position:relative}
+#pedido::before{content:"";position:absolute;inset:-40px -20px;border-radius:28px;background:linear-gradient(135deg,rgba(234,110,36,.06) 0%,rgba(234,110,36,.02) 40%,transparent 70%);pointer-events:none;z-index:-1}
+
+.receipt{border-radius:20px;padding:28px 24px;font-family:var(--mono);font-size:14.5px;background:rgba(255,255,255,.06);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);border:1px solid rgba(255,255,255,.12);box-shadow:0 2px 24px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.1)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .receipt{background:rgba(0,0,0,.88);border-color:rgba(255,255,255,.1)}}
+:root[data-theme="light"] .receipt{background:rgba(0,0,0,.88);border-color:rgba(255,255,255,.1)}
 .receipt .row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:6px 0}
 .receipt .tot{font-size:26px;font-weight:700}
 .receipt .dep{font-size:19px;font-weight:700;color:var(--accent)}
@@ -268,7 +276,7 @@ footer .meta{flex-direction:column;gap:2px}
   <div class="actions">
     <a class="btn" href="#pedido">Armar mi pedido</a>
   </div>
-  <p class="fromto">Para Casa Forja, El Retiro · De Salentino Coffee Lab, Envigado · Precios antes de IVA · Vigencia: hasta el 31 de diciembre de 2026</p>
+  <p class="fromto">Para Casa Forja, El Retiro · Precios antes de IVA · Vigencia: hasta el 31 de diciembre de 2026</p>
 </header>
 
 
@@ -401,7 +409,7 @@ footer .meta{flex-direction:column;gap:2px}
 <section class="sec" id="pedido" aria-labelledby="t-pedido">
   <h2 class="sec-title" id="t-pedido">Arme su pedido</h2>
   <div class="split">
-    <div>
+    <div class="glass">
       <div class="field"><span>Línea</span>
         <div class="seg" data-key="line">
           <button type="button" data-v="base" aria-pressed="true">Serie Base</button>
@@ -425,13 +433,6 @@ footer .meta{flex-direction:column;gap:2px}
           <button type="button" data-v="20000" aria-pressed="false">Área Metro</button>
           <button type="button" data-v="50000" aria-pressed="false">El Retiro</button>
         </div></div>
-      <details class="more assume">
-        <summary>Ajustar supuestos</summary>
-        <div class="grid">
-          <label class="field"><span id="retailLbl">Precio de venta, IVA incluido</span><input id="retail" type="number" inputmode="numeric" min="0" step="500"></label>
-          <label class="field"><span>Costo de bolsa y etiqueta</span><input class="packIn" type="number" inputmode="numeric" min="0" step="100"></label>
-        </div>
-      </details>
     </div>
 
     <div class="label inv receipt" aria-live="polite">
@@ -517,7 +518,7 @@ footer .meta{flex-direction:column;gap:2px}
 
   var state = {line:"base", fmt:"250", ship:0};
   var orderTouched = false;
-  var retailEl = $("retail"), kgEl = $("kg"), packIns = document.querySelectorAll(".packIn");
+  var kgEl = $("kg");
 
 
   function renderOrder(){
@@ -555,15 +556,6 @@ footer .meta{flex-direction:column;gap:2px}
     if($("waOrderClose")) $("waOrderClose").href = waLink;
   }
 
-  function syncInputs(src){
-    if(src !== retailEl) retailEl.value = A.retail[state.line][state.fmt];
-    packIns.forEach(function(el){ if(el !== src) el.value = A.pack; });
-    $("retailLbl").textContent = "Precio de venta de " + NAMES[state.line] + " " + state.fmt + " g, IVA incluido";
-  }
-  function renderAll(src){ syncInputs(src); renderOrder(); }
-
-  retailEl.addEventListener("input", function(){ A.retail[state.line][state.fmt] = val(retailEl, 0); renderAll(retailEl); });
-  packIns.forEach(function(el){ el.addEventListener("input", function(){ A.pack = val(el, 0); renderAll(el); }); });
 
   document.querySelectorAll(".seg").forEach(function(seg){
     seg.addEventListener("click", function(e){
@@ -577,7 +569,7 @@ footer .meta{flex-direction:column;gap:2px}
       }
       state[k] = k === "ship" ? +v : v;
       orderTouched = true;
-      renderAll();
+      renderOrder();
     });
   });
   $("minus").addEventListener("click", function(){ orderTouched = true; kgEl.value = Math.max(1, val(kgEl,6) - 1); renderOrder(); });
@@ -599,7 +591,7 @@ footer .meta{flex-direction:column;gap:2px}
     Object.keys(links).forEach(function(id){ var s = $(id); if(s) io.observe(s); });
   }
 
-  renderAll();
+  renderOrder();
 })();
 </script>
 </body>
